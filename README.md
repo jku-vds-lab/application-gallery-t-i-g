@@ -1,5 +1,7 @@
 # time-i-gram Application Gallery
 
+[Open the interactive gallery](https://jku-vds-lab.at/application-gallery-t-i-g/)
+
 A single-page Astro gallery with 30 interactive examples. Six usage cases showcase the paper figures and eleven additional examples include the full LifeLines2 and Event-Aligned Time Series views. The 13 timeline examples cover 10 designs from [Brehmer et al.](https://timelinesrevisited.github.io/), including three additional concentric-ring variants.
 
 ## Run locally
@@ -14,11 +16,24 @@ npm run dev -- stop
 
 Open the URL printed by Astro. Build with `npm run build` and serve the generated `dist/` directory over HTTP. The production preview is available with `npm run preview`.
 
+## GitHub Pages
+
+The [deployment workflow](.github/workflows/pages.yml) publishes the Astro build on pushes to `main` or via **Actions → Deploy gallery to GitHub Pages → Run workflow**.
+
+The workflow obtains the site origin and base path from GitHub Pages. To test a project subpath locally, use the same URL for both commands and visit the path printed by Astro.
+
+```sh
+PAGES_URL=https://jku-vds-lab.at/application-gallery-t-i-g/ npm run build
+PAGES_URL=https://jku-vds-lab.at/application-gallery-t-i-g/ npm run preview
+```
+
+With no `PAGES_URL`, local development and builds use the site root.
+
 ## Using the gallery
 
 Select a thumbnail to open its JSON and visualization. Use Run (Cmd/Ctrl + Enter) to apply edits or Reset to restore the original. Copy JSON and Download JSON use the current editor contents. Edits are temporary. Each original example has a direct link, such as `/#who-flu-period`.
 
-The gallery serves fonts, thumbnails, the renderer and JSON locally. Interactive charts fetch their datasets from the URLs in the specifications and require network access. The renderer runs in a separate frame so changing examples releases the previous chart.
+The gallery serves fonts, thumbnails, the renderer and JSON locally. The Beijing and novelists examples use [local CSVs](public/data/SOURCES.md). The editor resolves their paths against the specification URL so copied and downloaded JSON contains absolute URLs. Charts that fetch external datasets require network access. The renderer runs in a separate frame so changing examples releases the previous chart.
 
 ### Influenza comparisons
 

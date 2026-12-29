@@ -281,7 +281,17 @@ async function route() {
     original =
       id === 'sunspots'
         ? source.trim()
-        : JSON.stringify(JSON.parse(source), null, 2);
+        : JSON.stringify(
+            JSON.parse(source, (key, value) => {
+              // Keep downloaded specs portable when the site is under a Pages subpath.
+              if (key === 'url' && typeof value === 'string' && value.startsWith('../data/')) {
+                return new URL(value, response.url).href;
+              }
+              return value;
+            }),
+            null,
+            2
+          );
     reset();
   } catch {
     if (id === current)

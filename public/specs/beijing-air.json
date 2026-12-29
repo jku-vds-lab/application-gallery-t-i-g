@@ -19,7 +19,7 @@
                             "title": "Dongsi, winter 2015/16: daily mean PM2.5, one row per ISO week",
                             "data": {
                                 "type": "csv-time",
-                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "url": "../data/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
                                 "dateFields": [
                                     "year",
                                     "month",
@@ -106,7 +106,7 @@
                         {
                             "data": {
                                 "type": "csv-time",
-                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "url": "../data/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
                                 "dateFields": [
                                     "year",
                                     "month",
@@ -159,7 +159,7 @@
                             "alignment": "overlay",
                             "data": {
                                 "type": "csv-time",
-                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "url": "../data/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
                                 "dateFields": [
                                     "year",
                                     "month",
@@ -256,7 +256,7 @@
                             "title": "Dongsi (urban): daily mean PM2.5 (µg/m³), one row per heating year (November to October)",
                             "data": {
                                 "type": "csv-time",
-                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "url": "../data/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
                                 "dateFields": [
                                     "year",
                                     "month",
@@ -312,7 +312,7 @@
                             "title": "Dingling (rural): daily mean PM2.5 (µg/m³), one row per heating year (November to October)",
                             "data": {
                                 "type": "csv-time",
-                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
+                                "url": "../data/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
                                 "dateFields": [
                                     "year",
                                     "month",
@@ -378,7 +378,7 @@
                     "alignment": "overlay",
                     "data": {
                         "type": "csv-time",
-                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                        "url": "../data/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
                         "dateFields": [
                             "year",
                             "month",
@@ -428,7 +428,7 @@
                     "alignment": "overlay",
                     "data": {
                         "type": "csv-time",
-                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
+                        "url": "../data/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
                         "dateFields": [
                             "year",
                             "month",
@@ -481,7 +481,7 @@
                     "alignment": "overlay",
                     "data": {
                         "type": "csv-time",
-                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                        "url": "../data/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
                         "dateFields": [
                             "year",
                             "month",
@@ -552,7 +552,7 @@
                     "alignment": "overlay",
                     "data": {
                         "type": "csv-time",
-                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
+                        "url": "../data/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
                         "dateFields": [
                             "year",
                             "month",

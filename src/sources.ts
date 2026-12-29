@@ -25,7 +25,7 @@ export async function loadSources(spec: unknown) {
     if (
       (type === 'csv-time' || type === 'json-time') &&
       typeof url === 'string' &&
-      url.startsWith('https://')
+      (url.startsWith('https://') || url.startsWith(location.origin + '/'))
     ) {
       const resource = sources.get(url) ?? download(url);
       sources.set(url, resource);

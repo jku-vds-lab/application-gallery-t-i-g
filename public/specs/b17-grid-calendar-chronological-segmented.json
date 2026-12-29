@@ -1,0 +1,195 @@
+{
+    "arrangement": "horizontal",
+    "spacing": 0,
+    "views": [
+        {
+            "tracks": [
+                {
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vega/vega-datasets/v3.3.1/data/seattle-weather.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "date"
+                        ]
+                    },
+                    "mark": "rect",
+                    "title": "ISO week",
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "period": {
+                            "unit": "week",
+                            "newField": "week"
+                        },
+                        "timeUnit": "day",
+                        "axis": "none"
+                    },
+                    "row": {
+                        "field": "week",
+                        "type": "nominal",
+                        "domain": [
+                            "",
+                            "2014-W01",
+                            "2014-W02",
+                            "2014-W03",
+                            "2014-W04",
+                            "2014-W05",
+                            "2014-W06",
+                            "2014-W07",
+                            "2014-W08",
+                            "2014-W09",
+                            "2014-W10",
+                            "2014-W11",
+                            "2014-W12",
+                            "2014-W13"
+                        ],
+                        "legend": true
+                    },
+                    "color": {
+                        "value": "white"
+                    },
+                    "style": {
+                        "outline": "none"
+                    },
+                    "width": 80,
+                    "height": 555,
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "date",
+                            "inRange": [
+                                1388534400,
+                                1396223999
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vega/vega-datasets/v3.3.1/data/seattle-weather.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "date"
+                        ]
+                    },
+                    "mark": "rect",
+                    "title": "Daily precipitation (mm), Jan to Mar 2014; x: weekday",
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "period": {
+                            "unit": "week",
+                            "newField": "week"
+                        },
+                        "timeUnit": "day",
+                        "axis": "bottom"
+                    },
+                    "row": {
+                        "field": "week",
+                        "type": "nominal",
+                        "domain": [
+                            "",
+                            "2014-W01",
+                            "2014-W02",
+                            "2014-W03",
+                            "2014-W04",
+                            "2014-W05",
+                            "2014-W06",
+                            "2014-W07",
+                            "2014-W08",
+                            "2014-W09",
+                            "2014-W10",
+                            "2014-W11",
+                            "2014-W12",
+                            "2014-W13"
+                        ]
+                    },
+                    "color": {
+                        "field": "precipitation",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            0,
+                            30
+                        ],
+                        "range": "bupu",
+                        "title": "mm"
+                    },
+                    "stroke": {
+                        "value": "white"
+                    },
+                    "strokeWidth": {
+                        "value": 1
+                    },
+                    "width": 370,
+                    "height": 555,
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "date",
+                            "inRange": [
+                                1388534400,
+                                1396223999
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vega/vega-datasets/v3.3.1/data/seattle-weather.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "date"
+                        ]
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "precipitation",
+                            "inRange": [
+                                -2,
+                                -1
+                            ]
+                        }
+                    ],
+                    "mark": "rect",
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "period": {
+                            "unit": "week",
+                            "newField": "week"
+                        },
+                        "timeUnit": "day",
+                        "axis": "none"
+                    },
+                    "color": {
+                        "field": "precipitation",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            0,
+                            30
+                        ],
+                        "range": "bupu",
+                        "title": "mm",
+                        "legend": true
+                    },
+                    "style": {
+                        "outline": "none"
+                    },
+                    "width": 150,
+                    "height": 160
+                }
+            ]
+        }
+    ]
+}

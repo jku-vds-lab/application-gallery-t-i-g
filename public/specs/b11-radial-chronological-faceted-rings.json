@@ -1,0 +1,85 @@
+{
+    "layout": "circular",
+    "centerRadius": 0.45,
+    "tracks": [
+        {
+            "title": "One ring per industry; angle: year",
+            "data": {
+                "url": "https://raw.githubusercontent.com/vega/vega-datasets/v3.3.1/data/unemployment-across-industries.json",
+                "type": "json-time",
+                "dateFields": [
+                    "date"
+                ]
+            },
+            "dataTransform": [
+                {
+                    "type": "filter",
+                    "field": "series",
+                    "oneOf": [
+                        "Government",
+                        "Manufacturing",
+                        "Construction",
+                        "Information",
+                        "Education and Health"
+                    ]
+                }
+            ],
+            "mark": "area",
+            "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "top",
+                "domain": {
+                    "interval": [
+                        "2000-01",
+                        "2010-02"
+                    ]
+                }
+            },
+            "y": {
+                "field": "rate",
+                "type": "quantitative",
+                "domain": [
+                    0,
+                    30
+                ],
+                "axis": "none",
+                "title": "Unemployment rate, 0 to 30 % per ring"
+            },
+            "row": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                    "",
+                    "Government",
+                    "Manufacturing",
+                    "Construction",
+                    "Information",
+                    "Education and Health"
+                ]
+            },
+            "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                    "Government",
+                    "Manufacturing",
+                    "Construction",
+                    "Information",
+                    "Education and Health"
+                ],
+                "range": [
+                    "#0072B2",
+                    "#D55E00",
+                    "#E69F00",
+                    "#CC79A7",
+                    "#009E73"
+                ],
+                "legend": true,
+                "title": "Industry"
+            },
+            "width": 600,
+            "height": 600
+        }
+    ]
+}

@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Classification from '../components/Classification.astro';
+import Editor from '../components/Editor.astro';
+import { sections, timelines } from '../gallery';
+
+const charts = import.meta.glob<{ default: ImageMetadata }>('../assets/charts/*.png', { eager: true });
+function preview(id: string) {
+  return charts['../assets/charts/' + id + '.png'].default;
+}
+---
+<Layout>
+  <main class="wrap">
+    <h1>Application Gallery</h1>
+    {sections.map(section => (
+      <section>
+        <h2>{section.name}</h2>
+        <div class="examples">
+          {section.items.map(([id,title,subtitle]) => (
+            <a href={'#'+id} data-example={id} data-title={title} aria-haspopup="dialog">
+              <span class="preview"><Image src={preview(id)} alt="" width={620} quality={92} loading="eager" /></span>
+              <span class="caption">{title}</span>
+              <span class="subtitle">{subtitle}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+    <section>
+      <div class="timeline-heading">
+        <h2>Timeline Designs</h2>
+        <div class="key">
+          <span class="representation">Representation</span>
+          <span class="scale">Scale</span>
+          <span class="layout">Layout</span>
+        </div>
+      </div>
+      <p class="citation">Based on the design space of <a href="https://timelinesrevisited.github.io/" target="_blank" rel="noopener">Brehmer et al. (2017)</a></p>
+      <div class="timelines">
+        {timelines.map(([id,title,subtitle]) => (
+          <a href={'#'+id} data-example={id} data-title={title} aria-haspopup="dialog">
+            <span class="preview"><Image src={preview(id)} alt="" width={570} quality={94} loading="eager" /></span>
+            <span class="details">
+              <Classification id={id}/>
+              <strong>{title}</strong>
+              <span class="subtitle">{subtitle}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Editor/>
+</Layout>

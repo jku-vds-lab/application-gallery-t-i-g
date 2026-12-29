@@ -1,0 +1,1226 @@
+{
+    "arrangement": "vertical",
+    "spacing": 8,
+    "views": [
+        {
+            "tracks": [
+                {
+                    "title": "Absolute: overview",
+                    "alignment": "overlay",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "ISO_YEAR",
+                            "ISO_WEEK"
+                        ],
+                        "includesCalendarWeek": true
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "domain": {
+                                    "interval": [
+                                        "2010-01-04",
+                                        "2015-01-05"
+                                    ]
+                                },
+                                "timeUnit": [
+                                    {
+                                        "unit": "week",
+                                        "maxSpan": "1 year"
+                                    },
+                                    {
+                                        "unit": "month",
+                                        "maxSpan": "10 years"
+                                    },
+                                    {
+                                        "unit": "year"
+                                    }
+                                ],
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "left",
+                                "aggregate": "mean",
+                                "title": "Cases per week"
+                            },
+                            "color": {
+                                "value": "#009E73"
+                            },
+                            "size": {
+                                "value": 1.5
+                            },
+                            "style": {
+                                "legendLabel": "Influenza A"
+                            }
+                        },
+                        {
+                            "mark": "brush",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "domain": {
+                                    "interval": [
+                                        "2010-01-04",
+                                        "2015-01-05"
+                                    ]
+                                },
+                                "linkingId": "detail"
+                            },
+                            "color": {
+                                "value": "#999999"
+                            },
+                            "stroke": {
+                                "value": "#999999"
+                            },
+                            "strokeWidth": {
+                                "value": 1
+                            },
+                            "opacity": {
+                                "value": 0.25
+                            }
+                        }
+                    ],
+                    "width": 336,
+                    "height": 88
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "title": "Absolute: weekly spans",
+                    "alignment": "overlay",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "ISO_YEAR",
+                            "ISO_WEEK"
+                        ],
+                        "includesCalendarWeek": true
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "span",
+                            "field": "ISO_YEAR",
+                            "duration": "1 week",
+                            "newField": "weekEnd"
+                        }
+                    ],
+                    "tracks": [
+                        {
+                            "mark": "bar",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "domain": {
+                                    "interval": [
+                                        "2013-10-07",
+                                        "2014-03-10"
+                                    ]
+                                },
+                                "linkingId": "detail",
+                                "axis": "bottom"
+                            },
+                            "xe": {
+                                "field": "weekEnd",
+                                "type": "temporal"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "left"
+                            },
+                            "color": {
+                                "value": "#009E73"
+                            },
+                            "opacity": {
+                                "value": 0.35
+                            },
+                            "stroke": {
+                                "value": "white"
+                            },
+                            "strokeWidth": {
+                                "value": 0.5
+                            }
+                        },
+                        {
+                            "mark": "point",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "domain": {
+                                    "interval": [
+                                        "2013-10-07",
+                                        "2014-03-10"
+                                    ]
+                                },
+                                "linkingId": "detail",
+                                "timeUnit": [
+                                    {
+                                        "unit": "week",
+                                        "maxSpan": "1 year"
+                                    },
+                                    {
+                                        "unit": "month",
+                                        "maxSpan": "10 years"
+                                    },
+                                    {
+                                        "unit": "year"
+                                    }
+                                ],
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "left",
+                                "aggregate": "mean"
+                            },
+                            "color": {
+                                "value": "#009E73"
+                            },
+                            "size": {
+                                "value": 2.5
+                            }
+                        }
+                    ],
+                    "width": 336,
+                    "height": 80
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "title": "Periodic: flu season",
+                    "alignment": "overlay",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "ISO_YEAR",
+                            "ISO_WEEK"
+                        ],
+                        "includesCalendarWeek": true
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "start": 40,
+                                    "newField": "season"
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "size": {
+                                "value": 1.5
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1297641600
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "start": 40,
+                                    "newField": "season"
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "start",
+                                "dx": 4,
+                                "dy": 2,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1331510400
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "start": 40,
+                                    "newField": "season"
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "start",
+                                "dx": 4,
+                                "dy": 2,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1357516800
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "start": 40,
+                                    "newField": "season"
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "end",
+                                "dx": -3,
+                                "dy": 8,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1385942400
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "start": 40,
+                                    "newField": "season"
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "end",
+                                "dx": -3,
+                                "dy": 12,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        }
+                    ],
+                    "width": 336,
+                    "height": 96
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "title": "Relative: aligned at peak",
+                    "alignment": "overlay",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "ISO_YEAR",
+                            "ISO_WEEK"
+                        ],
+                        "includesCalendarWeek": true
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "size": {
+                                "value": 1.5
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1294012800
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "end",
+                                "dx": -4,
+                                "dy": 12,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1331510400
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "middle",
+                                "dx": 0,
+                                "dy": -14,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1357516800
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "start",
+                                "dx": 5,
+                                "dy": 4,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        },
+                        {
+                            "mark": "text",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "inRange": [
+                                        1286150400,
+                                        1411344000
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "ISO_YEAR",
+                                    "oneOf": [
+                                        1391385600
+                                    ]
+                                },
+                                {
+                                    "type": "replace",
+                                    "field": "season",
+                                    "newField": "label",
+                                    "replace": [
+                                        {
+                                            "from": "2010/11",
+                                            "to": "10/11"
+                                        },
+                                        {
+                                            "from": "2011/12",
+                                            "to": "11/12"
+                                        },
+                                        {
+                                            "from": "2012/13",
+                                            "to": "12/13"
+                                        },
+                                        {
+                                            "from": "2013/14",
+                                            "to": "13/14"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ],
+                                "axis": "right"
+                            },
+                            "ye": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    7000
+                                ]
+                            },
+                            "text": {
+                                "field": "label",
+                                "type": "nominal"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14"
+                                ],
+                                "range": [
+                                    "#000000",
+                                    "#D55E00",
+                                    "#009E73",
+                                    "#CC79A7"
+                                ]
+                            },
+                            "style": {
+                                "textAnchor": "start",
+                                "dx": 4,
+                                "dy": 12,
+                                "textFontSize": 11,
+                                "textFontWeight": "bold",
+                                "textStrokeWidth": 0
+                            }
+                        }
+                    ],
+                    "width": 336,
+                    "height": 96
+                }
+            ]
+        }
+    ]
+}

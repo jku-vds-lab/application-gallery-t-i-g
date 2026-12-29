@@ -1,0 +1,624 @@
+{
+    "title": "When is Beijing's air worst: which hours, which weekdays, which winters?",
+    "subtitle": "Hourly PM2.5 at two stations, March 2013 to February 2017. Source: Zhang et al. 2017, UCI Beijing Multi-Site Air-Quality Data (CC BY 4.0)",
+    "arrangement": "vertical",
+    "spacing": 40,
+    "zoomLimits": [
+        "6 hours",
+        "5 years"
+    ],
+    "views": [
+        {
+            "arrangement": "horizontal",
+            "spacing": 40,
+            "views": [
+                {
+                    "spacing": 0,
+                    "tracks": [
+                        {
+                            "title": "Dongsi, winter 2015/16: daily mean PM2.5, one row per ISO week",
+                            "data": {
+                                "type": "csv-time",
+                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "dateFields": [
+                                    "year",
+                                    "month",
+                                    "day",
+                                    "hour"
+                                ]
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "year",
+                                    "inRange": [
+                                        1444003200,
+                                        1459727999
+                                    ]
+                                }
+                            ],
+                            "mark": "rect",
+                            "x": {
+                                "field": "year",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "week",
+                                    "newField": "week"
+                                },
+                                "timeUnit": "day",
+                                "axis": "bottom",
+                                "linkingId": "beijing"
+                            },
+                            "row": {
+                                "field": "week",
+                                "type": "nominal",
+                                "domain": [
+                                    "",
+                                    "2015-W41",
+                                    "2015-W42",
+                                    "2015-W43",
+                                    "2015-W44",
+                                    "2015-W45",
+                                    "2015-W46",
+                                    "2015-W47",
+                                    "2015-W48",
+                                    "2015-W49",
+                                    "2015-W50",
+                                    "2015-W51",
+                                    "2015-W52",
+                                    "2015-W53",
+                                    "2016-W01",
+                                    "2016-W02",
+                                    "2016-W03",
+                                    "2016-W04",
+                                    "2016-W05",
+                                    "2016-W06",
+                                    "2016-W07",
+                                    "2016-W08",
+                                    "2016-W09",
+                                    "2016-W10",
+                                    "2016-W11",
+                                    "2016-W12",
+                                    "2016-W13"
+                                ],
+                                "legend": true
+                            },
+                            "color": {
+                                "field": "PM2.5",
+                                "type": "quantitative",
+                                "aggregate": "mean",
+                                "domain": [
+                                    0,
+                                    300
+                                ],
+                                "range": "hot",
+                                "title": "µg/m³"
+                            },
+                            "stroke": {
+                                "value": "white"
+                            },
+                            "strokeWidth": {
+                                "value": 1
+                            },
+                            "width": 330,
+                            "height": 540
+                        },
+                        {
+                            "data": {
+                                "type": "csv-time",
+                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "dateFields": [
+                                    "year",
+                                    "month",
+                                    "day",
+                                    "hour"
+                                ]
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "station",
+                                    "oneOf": []
+                                }
+                            ],
+                            "mark": "rect",
+                            "x": {
+                                "field": "year",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "week",
+                                    "newField": "week"
+                                },
+                                "timeUnit": "day",
+                                "axis": "none"
+                            },
+                            "color": {
+                                "field": "PM2.5",
+                                "type": "quantitative",
+                                "aggregate": "mean",
+                                "domain": [
+                                    0,
+                                    300
+                                ],
+                                "range": "hot",
+                                "title": "µg/m³",
+                                "legend": true
+                            },
+                            "style": {
+                                "outline": "none"
+                            },
+                            "width": 330,
+                            "height": 110
+                        }
+                    ]
+                },
+                {
+                    "tracks": [
+                        {
+                            "title": "Dongsi: mean by hour of the week",
+                            "alignment": "overlay",
+                            "data": {
+                                "type": "csv-time",
+                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "dateFields": [
+                                    "year",
+                                    "month",
+                                    "day",
+                                    "hour"
+                                ]
+                            },
+                            "x": {
+                                "field": "year",
+                                "type": "temporal",
+                                "period": "week",
+                                "timeUnit": "hour",
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "PM2.5",
+                                "type": "quantitative",
+                                "aggregate": "mean",
+                                "domain": [
+                                    0,
+                                    200
+                                ],
+                                "axis": "left",
+                                "title": "PM2.5 (µg/m³)"
+                            },
+                            "tracks": [
+                                {
+                                    "mark": "line",
+                                    "dataTransform": [
+                                        {
+                                            "type": "filter",
+                                            "field": "month",
+                                            "oneOf": [
+                                                "11",
+                                                "12",
+                                                "1",
+                                                "2",
+                                                "3"
+                                            ]
+                                        }
+                                    ],
+                                    "color": {
+                                        "value": "#E69F00"
+                                    },
+                                    "size": {
+                                        "value": 2
+                                    },
+                                    "style": {
+                                        "legendTitle": "Months",
+                                        "legendLabel": "November to March (heating)"
+                                    }
+                                },
+                                {
+                                    "mark": "line",
+                                    "dataTransform": [
+                                        {
+                                            "type": "filter",
+                                            "field": "month",
+                                            "oneOf": [
+                                                "11",
+                                                "12",
+                                                "1",
+                                                "2",
+                                                "3"
+                                            ],
+                                            "not": true
+                                        }
+                                    ],
+                                    "color": {
+                                        "value": "#000000"
+                                    },
+                                    "size": {
+                                        "value": 2
+                                    },
+                                    "style": {
+                                        "legendLabel": "April to October"
+                                    }
+                                }
+                            ],
+                            "width": 1250,
+                            "height": 650
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "arrangement": "horizontal",
+            "spacing": 40,
+            "views": [
+                {
+                    "tracks": [
+                        {
+                            "title": "Dongsi (urban): daily mean PM2.5 (µg/m³), one row per heating year (November to October)",
+                            "data": {
+                                "type": "csv-time",
+                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                                "dateFields": [
+                                    "year",
+                                    "month",
+                                    "day",
+                                    "hour"
+                                ]
+                            },
+                            "mark": "bar",
+                            "x": {
+                                "field": "year",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "start": 11,
+                                    "newField": "heating_year"
+                                },
+                                "timeUnit": "day",
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "PM2.5",
+                                "type": "quantitative",
+                                "aggregate": "mean",
+                                "domain": [
+                                    0,
+                                    400
+                                ],
+                                "axis": "left"
+                            },
+                            "row": {
+                                "field": "heating_year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15",
+                                    "2015/16",
+                                    "2016/17"
+                                ],
+                                "legend": true
+                            },
+                            "color": {
+                                "value": "#E69F00"
+                            },
+                            "width": 790,
+                            "height": 620
+                        }
+                    ]
+                },
+                {
+                    "tracks": [
+                        {
+                            "title": "Dingling (rural): daily mean PM2.5 (µg/m³), one row per heating year (November to October)",
+                            "data": {
+                                "type": "csv-time",
+                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
+                                "dateFields": [
+                                    "year",
+                                    "month",
+                                    "day",
+                                    "hour"
+                                ]
+                            },
+                            "mark": "bar",
+                            "x": {
+                                "field": "year",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "start": 11,
+                                    "newField": "heating_year"
+                                },
+                                "timeUnit": "day",
+                                "axis": "bottom"
+                            },
+                            "y": {
+                                "field": "PM2.5",
+                                "type": "quantitative",
+                                "aggregate": "mean",
+                                "domain": [
+                                    0,
+                                    400
+                                ],
+                                "axis": "left"
+                            },
+                            "row": {
+                                "field": "heating_year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15",
+                                    "2015/16",
+                                    "2016/17"
+                                ],
+                                "legend": true
+                            },
+                            "color": {
+                                "value": "#0072B2"
+                            },
+                            "width": 790,
+                            "height": 620
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "xDomain": {
+                "interval": [
+                    "2013-Q2",
+                    "2016-Q4"
+                ]
+            },
+            "spacing": 0,
+            "tracks": [
+                {
+                    "title": "Overview, weekly means (brush to zoom the detail): Dongsi (urban)",
+                    "alignment": "overlay",
+                    "data": {
+                        "type": "csv-time",
+                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                        "dateFields": [
+                            "year",
+                            "month",
+                            "day",
+                            "hour"
+                        ]
+                    },
+                    "x": {
+                        "field": "year",
+                        "type": "temporal",
+                        "timeUnit": "week",
+                        "axis": "bottom"
+                    },
+                    "y": {
+                        "field": "PM2.5",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            0,
+                            400
+                        ],
+                        "axis": "left",
+                        "title": "PM2.5 (µg/m³)"
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "color": {
+                                "value": "#E69F00"
+                            }
+                        },
+                        {
+                            "mark": "brush",
+                            "x": {
+                                "linkingId": "beijing"
+                            },
+                            "color": {
+                                "value": "#56B4E9"
+                            }
+                        }
+                    ],
+                    "width": 1620,
+                    "height": 110
+                },
+                {
+                    "title": "Dingling (rural)",
+                    "alignment": "overlay",
+                    "data": {
+                        "type": "csv-time",
+                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
+                        "dateFields": [
+                            "year",
+                            "month",
+                            "day",
+                            "hour"
+                        ]
+                    },
+                    "x": {
+                        "field": "year",
+                        "type": "temporal",
+                        "timeUnit": "week",
+                        "axis": "bottom"
+                    },
+                    "y": {
+                        "field": "PM2.5",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            0,
+                            400
+                        ],
+                        "axis": "left",
+                        "title": "PM2.5 (µg/m³)"
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "color": {
+                                "value": "#0072B2"
+                            }
+                        }
+                    ],
+                    "width": 1620,
+                    "height": 110
+                }
+            ]
+        },
+        {
+            "xDomain": {
+                "interval": [
+                    "2015-W49",
+                    "2015-W51"
+                ]
+            },
+            "linkingId": "beijing",
+            "spacing": 0,
+            "tracks": [
+                {
+                    "title": "Detail, hourly (daily means above 30 days; hover for the time): Dongsi (urban)",
+                    "alignment": "overlay",
+                    "data": {
+                        "type": "csv-time",
+                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dongsi_20130301-20170228.csv",
+                        "dateFields": [
+                            "year",
+                            "month",
+                            "day",
+                            "hour"
+                        ]
+                    },
+                    "x": {
+                        "field": "year",
+                        "type": "temporal",
+                        "timeUnit": [
+                            {
+                                "unit": "hour",
+                                "maxSpan": "30 days"
+                            },
+                            {
+                                "unit": "day"
+                            }
+                        ],
+                        "axis": "bottom"
+                    },
+                    "y": {
+                        "field": "PM2.5",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            0,
+                            900
+                        ],
+                        "axis": "left",
+                        "title": "PM2.5 (µg/m³)"
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "color": {
+                                "value": "#E69F00"
+                            }
+                        },
+                        {
+                            "mark": "point",
+                            "size": {
+                                "value": 2
+                            },
+                            "color": {
+                                "value": "#E69F00"
+                            },
+                            "tooltip": [
+                                {
+                                    "field": "year",
+                                    "type": "temporal",
+                                    "alt": "Time (Beijing)"
+                                },
+                                {
+                                    "field": "PM2.5",
+                                    "type": "quantitative",
+                                    "alt": "PM2.5 at Dongsi (µg/m³)",
+                                    "format": ".0f"
+                                }
+                            ]
+                        }
+                    ],
+                    "width": 1620,
+                    "height": 170
+                },
+                {
+                    "title": "Dingling (rural)",
+                    "alignment": "overlay",
+                    "data": {
+                        "type": "csv-time",
+                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/629c6fc/beijing/PRSA_Data_Dingling_20130301-20170228.csv",
+                        "dateFields": [
+                            "year",
+                            "month",
+                            "day",
+                            "hour"
+                        ]
+                    },
+                    "x": {
+                        "field": "year",
+                        "type": "temporal",
+                        "timeUnit": [
+                            {
+                                "unit": "hour",
+                                "maxSpan": "30 days"
+                            },
+                            {
+                                "unit": "day"
+                            }
+                        ],
+                        "axis": "bottom"
+                    },
+                    "y": {
+                        "field": "PM2.5",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            0,
+                            900
+                        ],
+                        "axis": "left",
+                        "title": "PM2.5 (µg/m³)"
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "color": {
+                                "value": "#0072B2"
+                            }
+                        },
+                        {
+                            "mark": "point",
+                            "size": {
+                                "value": 2
+                            },
+                            "color": {
+                                "value": "#0072B2"
+                            },
+                            "tooltip": [
+                                {
+                                    "field": "year",
+                                    "type": "temporal",
+                                    "alt": "Time (Beijing)"
+                                },
+                                {
+                                    "field": "PM2.5",
+                                    "type": "quantitative",
+                                    "alt": "PM2.5 at Dingling (µg/m³)",
+                                    "format": ".0f"
+                                }
+                            ]
+                        }
+                    ],
+                    "width": 1620,
+                    "height": 170
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,46 @@
+---
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-600.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>time-i-gram visualization</title>
+  </head>
+  <body>
+    <div id="chart"></div>
+    <script>
+      import {embed} from 'time-i-gram';
+      import { loadSources } from '../sources';
+      const chart = document.getElementById('chart')!;
+      function report(message = '', error = false) {
+        parent.postMessage({type:'chart-status', message, error}, location.origin);
+      }
+      window.addEventListener('message', async event => {
+        if (event.origin !== location.origin || event.source !== parent || !event.data?.spec) return;
+        try {
+          await Promise.all([
+            document.fonts.load('400 14px Poppins'),
+            document.fonts.load('600 14px Poppins'),
+            loadSources(event.data.spec)
+          ]);
+          await embed(chart, event.data.spec, {padding: 8, theme:{
+            base:'light',
+            root:{titleFontFamily:'Poppins',subtitleFontFamily:'Poppins'},
+            axis:{labelFontFamily:'Poppins'}, legend:{labelFontFamily:'Poppins'},
+          }});
+          parent.postMessage({type:'chart-ready', width: chart.offsetWidth, height: chart.offsetHeight}, location.origin);
+        } catch (error) {
+          report(error instanceof Error ? error.message : String(error), true);
+        }
+      });
+      window.addEventListener('error', event => report(event.message, true));
+      window.addEventListener('unhandledrejection', event => report(String(event.reason), true));
+    </script>
+  </body>
+</html>
+<style>
+  body {margin:0;overflow:hidden;font-family:Poppins,sans-serif}
+  #chart {width:max-content;height:max-content;transform-origin:center}
+</style>

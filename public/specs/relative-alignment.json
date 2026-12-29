@@ -1,0 +1,182 @@
+{
+    "title": "Do flu seasons, and industries after the 2008 crash, follow the same course?",
+    "subtitle": "Flu seasons aligned to their peak week; unemployment to 15 Sep 2008. Sources: WHO FluNet; U.S. BLS",
+    "arrangement": "vertical",
+    "views": [
+        {
+            "tracks": [
+                {
+                    "title": "Influenza A, aligned to the peak of each season",
+                    "alignment": "overlay",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/5_who-flu/who_flu_usa.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "ISO_YEAR",
+                            "ISO_WEEK"
+                        ],
+                        "includesCalendarWeek": true
+                    },
+                    "x": {
+                        "field": "ISO_YEAR",
+                        "type": "temporal",
+                        "relative": {
+                            "anchor": {
+                                "argmax": "INF_A"
+                            },
+                            "groupby": {
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "start": 40,
+                                    "newField": "season"
+                                }
+                            },
+                            "unit": "week",
+                            "label": "the season's peak"
+                        },
+                        "domain": {
+                            "interval": [
+                                "-16 weeks",
+                                "16 weeks"
+                            ]
+                        },
+                        "axis": "bottom"
+                    },
+                    "y": {
+                        "field": "INF_A",
+                        "type": "quantitative",
+                        "domain": [
+                            0,
+                            14000
+                        ],
+                        "axis": "left",
+                        "title": "Cases per week"
+                    },
+                    "color": {
+                        "field": "season",
+                        "type": "nominal",
+                        "domain": [
+                            "2009/10",
+                            "2010/11",
+                            "2011/12",
+                            "2012/13",
+                            "2013/14",
+                            "2014/15"
+                        ],
+                        "range": [
+                            "#CC79A7",
+                            "#E69F00",
+                            "#56B4E9",
+                            "#009E73",
+                            "#0072B2",
+                            "#D55E00"
+                        ],
+                        "legend": true,
+                        "title": "Season"
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "size": {
+                                "value": 2
+                            }
+                        },
+                        {
+                            "mark": "point",
+                            "size": {
+                                "value": 3
+                            }
+                        }
+                    ],
+                    "width": 800,
+                    "height": 220
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "title": "Unemployment rate, aligned to the collapse of Lehman Brothers",
+                    "alignment": "overlay",
+                    "data": {
+                        "type": "json-time",
+                        "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                        "dateFields": [
+                            "date"
+                        ]
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "series",
+                            "oneOf": [
+                                "Construction",
+                                "Manufacturing",
+                                "Finance",
+                                "Information",
+                                "Education and Health"
+                            ]
+                        }
+                    ],
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "relative": {
+                            "anchor": "2008-09-15",
+                            "unit": "month",
+                            "label": "the collapse of Lehman Brothers"
+                        },
+                        "domain": {
+                            "interval": [
+                                "-36 months",
+                                "18 months"
+                            ]
+                        },
+                        "axis": "bottom"
+                    },
+                    "y": {
+                        "field": "rate",
+                        "type": "quantitative",
+                        "domain": [
+                            0,
+                            30
+                        ],
+                        "axis": "left",
+                        "title": "Unemployment rate (%)"
+                    },
+                    "color": {
+                        "field": "series",
+                        "type": "nominal",
+                        "domain": [
+                            "Construction",
+                            "Manufacturing",
+                            "Finance",
+                            "Information",
+                            "Education and Health"
+                        ],
+                        "range": [
+                            "#E69F00",
+                            "#D55E00",
+                            "#56B4E9",
+                            "#CC79A7",
+                            "#009E73"
+                        ],
+                        "legend": true,
+                        "title": "Industry"
+                    },
+                    "tracks": [
+                        {
+                            "mark": "line",
+                            "size": {
+                                "value": 2
+                            }
+                        }
+                    ],
+                    "width": 800,
+                    "height": 200
+                }
+            ]
+        }
+    ]
+}

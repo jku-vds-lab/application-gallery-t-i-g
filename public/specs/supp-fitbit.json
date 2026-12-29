@@ -1,0 +1,205 @@
+{
+    "title": "How do activity and heart rate change from day to day?",
+    "subtitle": "One FitBit user, 12 April to 12 May 2016. Source: Furberg et al. 2016 (Zenodo, CC0)",
+    "arrangement": "horizontal",
+    "xDomain": {
+        "interval": [
+            "2016-04-12",
+            "2016-05-12"
+        ]
+    },
+    "views": [
+        {
+            "arrangement": "vertical",
+            "spacing": 0,
+            "views": [
+                {
+                    "tracks": [
+                        {
+                            "title": "Heart rate (hourly means; by minute when zoomed in)",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "Id",
+                                    "oneOf": [
+                                        "2022484408"
+                                    ]
+                                }
+                            ],
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/6_fitbit/heartrate_seconds_merged.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "Time"
+                                ]
+                            },
+                            "mark": "line",
+                            "color": {
+                                "value": "#D55E00"
+                            },
+                            "x": {
+                                "field": "Time",
+                                "type": "temporal",
+                                "axis": "none",
+                                "timeUnit": [
+                                    {
+                                        "unit": "minute",
+                                        "maxSpan": "2 days"
+                                    },
+                                    {
+                                        "unit": "hour"
+                                    }
+                                ],
+                                "linkingId": "linking-with-brush"
+                            },
+                            "y": {
+                                "field": "Value",
+                                "type": "quantitative",
+                                "aggregate": "mean",
+                                "domain": [
+                                    50,
+                                    200
+                                ],
+                                "title": "Heart rate (bpm)"
+                            },
+                            "width": 400,
+                            "height": 130
+                        }
+                    ]
+                },
+                {
+                    "alignment": "overlay",
+                    "title": "Daily activity",
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "Id",
+                            "oneOf": [
+                                "2022484408"
+                            ]
+                        }
+                    ],
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/6_fitbit/dailyActivity_merged.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "ActivityDate"
+                        ]
+                    },
+                    "x": {
+                        "field": "ActivityDate",
+                        "type": "temporal",
+                        "axis": "bottom",
+                        "linkingId": "linking-with-brush"
+                    },
+                    "width": 400,
+                    "height": 150,
+                    "tracks": [
+                        {
+                            "mark": "bar",
+                            "size": {
+                                "value": 6
+                            },
+                            "color": {
+                                "value": "#E69F00"
+                            },
+                            "y": {
+                                "field": "TotalSteps",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    20000
+                                ],
+                                "title": "Steps"
+                            },
+                            "style": {
+                                "legendTitle": "Daily",
+                                "legendLabel": "Steps (bars)"
+                            }
+                        },
+                        {
+                            "mark": "line",
+                            "color": {
+                                "value": "#000000"
+                            },
+                            "y": {
+                                "field": "VeryActiveMinutes",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    80
+                                ],
+                                "axis": "right",
+                                "title": "Very active minutes"
+                            },
+                            "style": {
+                                "legendLabel": "Very active minutes (line)"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "views": [
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.5,
+                    "tracks": [
+                        {
+                            "title": "Heart rate around the month",
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "Id",
+                                    "oneOf": [
+                                        "2022484408"
+                                    ]
+                                }
+                            ],
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/6_fitbit/heartrate_seconds_merged.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "Time"
+                                ]
+                            },
+                            "mark": "line",
+                            "color": {
+                                "value": "#D55E00"
+                            },
+                            "x": {
+                                "field": "Time",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "timeUnit": [
+                                    {
+                                        "unit": "minute",
+                                        "maxSpan": "2 days"
+                                    },
+                                    {
+                                        "unit": "hour"
+                                    }
+                                ],
+                                "linkingId": "linking-with-brush"
+                            },
+                            "y": {
+                                "field": "Value",
+                                "type": "quantitative",
+                                "aggregate": "mean",
+                                "domain": [
+                                    50,
+                                    200
+                                ],
+                                "title": "Heart rate (bpm)",
+                                "axis": "none"
+                            },
+                            "width": 300,
+                            "height": 40
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

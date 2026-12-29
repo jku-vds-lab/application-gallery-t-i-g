@@ -1,0 +1,199 @@
+{
+    "title": "When in the year does influenza A peak?",
+    "subtitle": "Weekly influenza A cases, USA, 2010 to 2014; brush the ring to compare weeks. Source: WHO FluNet",
+    "arrangement": "vertical",
+    "views": [
+        {
+            "arrangement": "horizontal",
+            "views": [
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "alignment": "overlay",
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "title": "Cases per week"
+                            },
+                            "tracks": [
+                                {
+                                    "mark": "line",
+                                    "color": {
+                                        "field": "year",
+                                        "type": "nominal",
+                                        "domain": [
+                                            "2010",
+                                            "2011",
+                                            "2012",
+                                            "2013",
+                                            "2014"
+                                        ],
+                                        "range": [
+                                            "#E69F00",
+                                            "#56B4E9",
+                                            "#009E73",
+                                            "#0072B2",
+                                            "#D55E00"
+                                        ],
+                                        "title": "Year",
+                                        "legend": true
+                                    },
+                                    "size": {
+                                        "value": 2
+                                    }
+                                },
+                                {
+                                    "mark": "brush",
+                                    "x": {
+                                        "linkingId": "weeks"
+                                    },
+                                    "color": {
+                                        "value": "#56B4E9"
+                                    },
+                                    "opacity": {
+                                        "value": 0.12
+                                    }
+                                }
+                            ],
+                            "width": 380,
+                            "height": 120
+                        }
+                    ]
+                },
+                {
+                    "tracks": [
+                        {
+                            "title": "Selected weeks, every year",
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "mark": "line",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "bottom",
+                                "linkingId": "weeks"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "title": "Cases per week",
+                                "axis": "left"
+                            },
+                            "color": {
+                                "field": "year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010",
+                                    "2011",
+                                    "2012",
+                                    "2013",
+                                    "2014"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "title": "Year",
+                                "legend": true
+                            },
+                            "size": {
+                                "value": 2
+                            },
+                            "width": 420,
+                            "height": 380
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "title": "All weeks, 2010 to 2014",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/5_who-flu/who_flu_usa.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "ISO_YEAR",
+                            "ISO_WEEK"
+                        ],
+                        "includesCalendarWeek": true
+                    },
+                    "mark": "bar",
+                    "x": {
+                        "field": "ISO_YEAR",
+                        "type": "temporal",
+                        "axis": "bottom",
+                        "domain": {
+                            "interval": [
+                                "2010",
+                                "2014"
+                            ]
+                        }
+                    },
+                    "y": {
+                        "field": "INF_A",
+                        "type": "quantitative",
+                        "domain": [
+                            0,
+                            14000
+                        ],
+                        "title": "Cases per week"
+                    },
+                    "color": {
+                        "value": "#000000"
+                    },
+                    "size": {
+                        "value": 2
+                    },
+                    "width": 820,
+                    "height": 100
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,157 @@
+{
+    "title": "When do New York taxi trips happen, and how long do they take?",
+    "subtitle": "Top: one hour, 3 Feb 2016; bottom: January to June 2016 by hour. Source: NYC TLC, via Kaggle",
+    "arrangement": "vertical",
+    "views": [
+        {
+            "tracks": [
+                {
+                    "title": "Each trip as an arc from pickup to drop-off (pickup time + trip duration)",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/4_nyc-taxi-trip/nyc_taxi_trip_duration.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "pickup_datetime"
+                        ]
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "replace",
+                            "field": "vendor_id",
+                            "newField": "vendor",
+                            "replace": [
+                                {
+                                    "from": "1",
+                                    "to": "Creative Mobile Technologies"
+                                },
+                                {
+                                    "from": "2",
+                                    "to": "VeriFone"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "span",
+                            "field": "pickup_datetime",
+                            "duration": "trip_duration",
+                            "unit": "second",
+                            "newField": "dropoff"
+                        }
+                    ],
+                    "mark": "withinLink",
+                    "x": {
+                        "field": "pickup_datetime",
+                        "type": "temporal",
+                        "axis": "bottom",
+                        "domain": {
+                            "interval": [
+                                "2016-02-03T12:35:00Z",
+                                "2016-02-03T13:35:00Z"
+                            ]
+                        }
+                    },
+                    "x1": {
+                        "field": "dropoff",
+                        "type": "temporal"
+                    },
+                    "stroke": {
+                        "field": "vendor",
+                        "type": "nominal",
+                        "domain": [
+                            "Creative Mobile Technologies",
+                            "VeriFone"
+                        ],
+                        "range": [
+                            "#0072B2",
+                            "#E69F00"
+                        ],
+                        "legend": true,
+                        "title": "Vendor"
+                    },
+                    "strokeWidth": {
+                        "value": 1
+                    },
+                    "opacity": {
+                        "value": 0.6
+                    },
+                    "style": {
+                        "linkStyle": "elliptical",
+                        "linkMinHeight": 0.05
+                    },
+                    "width": 800,
+                    "height": 220
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "title": "Pickups per hour of the day, all days",
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/4_nyc-taxi-trip/nyc_taxi_trip_duration.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "pickup_datetime"
+                        ]
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "replace",
+                            "field": "vendor_id",
+                            "newField": "vendor",
+                            "replace": [
+                                {
+                                    "from": "1",
+                                    "to": "Creative Mobile Technologies"
+                                },
+                                {
+                                    "from": "2",
+                                    "to": "VeriFone"
+                                }
+                            ]
+                        }
+                    ],
+                    "mark": "bar",
+                    "x": {
+                        "field": "pickup_datetime",
+                        "type": "temporal",
+                        "period": "day",
+                        "timeUnit": "hour",
+                        "axis": "bottom"
+                    },
+                    "y": {
+                        "field": "id",
+                        "type": "quantitative",
+                        "aggregate": "count",
+                        "axis": "left",
+                        "title": "Trips (count)"
+                    },
+                    "row": {
+                        "field": "vendor",
+                        "type": "nominal",
+                        "domain": [
+                            "Creative Mobile Technologies",
+                            "VeriFone"
+                        ]
+                    },
+                    "color": {
+                        "field": "vendor",
+                        "type": "nominal",
+                        "domain": [
+                            "Creative Mobile Technologies",
+                            "VeriFone"
+                        ],
+                        "range": [
+                            "#0072B2",
+                            "#E69F00"
+                        ],
+                        "legend": true,
+                        "title": "Vendor"
+                    },
+                    "width": 800,
+                    "height": 220
+                }
+            ]
+        }
+    ]
+}

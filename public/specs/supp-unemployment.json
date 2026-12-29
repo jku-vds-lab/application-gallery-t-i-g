@@ -1,0 +1,1002 @@
+{
+    "title": "Which industries were hit hardest by the 2008 recession?",
+    "subtitle": "Unemployed persons (thousands) by industry and month, 2000 to 2010. Source: U.S. Bureau of Labor Statistics",
+    "arrangement": "horizontal",
+    "views": [
+        {
+            "layout": "circular",
+            "title": "All industries (drag the brush)",
+            "centerRadius": 0.5,
+            "alignment": "overlay",
+            "width": 450,
+            "height": 450,
+            "tracks": [
+                {
+                    "data": {
+                        "type": "json-time",
+                        "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                        "dateFields": [
+                            "date"
+                        ],
+                        "sampleLength": 2000
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "series",
+                            "oneOf": [
+                                "Government"
+                            ]
+                        }
+                    ],
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "axis": "top",
+                        "domain": {
+                            "interval": [
+                                "2000-01",
+                                "2010-02"
+                            ]
+                        }
+                    },
+                    "y": {
+                        "field": "count",
+                        "type": "quantitative",
+                        "axis": "right",
+                        "title": "Unemployed (thousands)"
+                    },
+                    "color": {
+                        "field": "series",
+                        "type": "nominal",
+                        "domain": [
+                            "Government",
+                            "Manufacturing",
+                            "Construction",
+                            "Information",
+                            "Finance"
+                        ],
+                        "range": [
+                            "#0072B2",
+                            "#D55E00",
+                            "#E69F00",
+                            "#CC79A7",
+                            "#56B4E9"
+                        ],
+                        "legend": true,
+                        "title": "Industry"
+                    },
+                    "mark": "line",
+                    "width": 450,
+                    "height": 450,
+                    "style": {
+                        "outline": "none"
+                    }
+                },
+                {
+                    "data": {
+                        "type": "json-time",
+                        "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                        "dateFields": [
+                            "date"
+                        ],
+                        "sampleLength": 2000
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "series",
+                            "oneOf": [
+                                "Manufacturing"
+                            ]
+                        }
+                    ],
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "axis": "top",
+                        "domain": {
+                            "interval": [
+                                "2000-01",
+                                "2010-02"
+                            ]
+                        }
+                    },
+                    "y": {
+                        "field": "count",
+                        "type": "quantitative",
+                        "axis": "right"
+                    },
+                    "color": {
+                        "field": "series",
+                        "type": "nominal",
+                        "domain": [
+                            "Government",
+                            "Manufacturing",
+                            "Construction",
+                            "Information",
+                            "Finance"
+                        ],
+                        "range": [
+                            "#0072B2",
+                            "#D55E00",
+                            "#E69F00",
+                            "#CC79A7",
+                            "#56B4E9"
+                        ],
+                        "legend": false,
+                        "title": "Industry"
+                    },
+                    "mark": "line",
+                    "width": 450,
+                    "height": 450,
+                    "style": {
+                        "outline": "none"
+                    }
+                },
+                {
+                    "data": {
+                        "type": "json-time",
+                        "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                        "dateFields": [
+                            "date"
+                        ],
+                        "sampleLength": 2000
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "series",
+                            "oneOf": [
+                                "Construction"
+                            ]
+                        }
+                    ],
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "axis": "top",
+                        "domain": {
+                            "interval": [
+                                "2000-01",
+                                "2010-02"
+                            ]
+                        }
+                    },
+                    "y": {
+                        "field": "count",
+                        "type": "quantitative",
+                        "axis": "right"
+                    },
+                    "color": {
+                        "field": "series",
+                        "type": "nominal",
+                        "domain": [
+                            "Government",
+                            "Manufacturing",
+                            "Construction",
+                            "Information",
+                            "Finance"
+                        ],
+                        "range": [
+                            "#0072B2",
+                            "#D55E00",
+                            "#E69F00",
+                            "#CC79A7",
+                            "#56B4E9"
+                        ],
+                        "legend": false,
+                        "title": "Industry"
+                    },
+                    "mark": "line",
+                    "width": 450,
+                    "height": 450,
+                    "style": {
+                        "outline": "none"
+                    }
+                },
+                {
+                    "data": {
+                        "type": "json-time",
+                        "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                        "dateFields": [
+                            "date"
+                        ],
+                        "sampleLength": 2000
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "series",
+                            "oneOf": [
+                                "Information"
+                            ]
+                        }
+                    ],
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "axis": "top",
+                        "domain": {
+                            "interval": [
+                                "2000-01",
+                                "2010-02"
+                            ]
+                        }
+                    },
+                    "y": {
+                        "field": "count",
+                        "type": "quantitative",
+                        "axis": "right"
+                    },
+                    "color": {
+                        "field": "series",
+                        "type": "nominal",
+                        "domain": [
+                            "Government",
+                            "Manufacturing",
+                            "Construction",
+                            "Information",
+                            "Finance"
+                        ],
+                        "range": [
+                            "#0072B2",
+                            "#D55E00",
+                            "#E69F00",
+                            "#CC79A7",
+                            "#56B4E9"
+                        ],
+                        "legend": false,
+                        "title": "Industry"
+                    },
+                    "mark": "line",
+                    "width": 450,
+                    "height": 450,
+                    "style": {
+                        "outline": "none"
+                    }
+                },
+                {
+                    "data": {
+                        "type": "json-time",
+                        "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                        "dateFields": [
+                            "date"
+                        ],
+                        "sampleLength": 2000
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "series",
+                            "oneOf": [
+                                "Finance"
+                            ]
+                        }
+                    ],
+                    "x": {
+                        "field": "date",
+                        "type": "temporal",
+                        "axis": "top",
+                        "domain": {
+                            "interval": [
+                                "2000-01",
+                                "2010-02"
+                            ]
+                        }
+                    },
+                    "y": {
+                        "field": "count",
+                        "type": "quantitative",
+                        "axis": "right"
+                    },
+                    "color": {
+                        "field": "series",
+                        "type": "nominal",
+                        "domain": [
+                            "Government",
+                            "Manufacturing",
+                            "Construction",
+                            "Information",
+                            "Finance"
+                        ],
+                        "range": [
+                            "#0072B2",
+                            "#D55E00",
+                            "#E69F00",
+                            "#CC79A7",
+                            "#56B4E9"
+                        ],
+                        "legend": false,
+                        "title": "Industry"
+                    },
+                    "mark": "line",
+                    "width": 450,
+                    "height": 450,
+                    "style": {
+                        "outline": "none"
+                    }
+                },
+                {
+                    "mark": "brush",
+                    "x": {
+                        "linkingId": "detail-link"
+                    },
+                    "color": {
+                        "value": "#56B4E9"
+                    }
+                }
+            ]
+        },
+        {
+            "arrangement": "vertical",
+            "views": [
+                {
+                    "title": "Public and industrial sectors",
+                    "alignment": "overlay",
+                    "width": 500,
+                    "height": 170,
+                    "tracks": [
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Government"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Government",
+                                    "Manufacturing",
+                                    "Construction"
+                                ],
+                                "range": [
+                                    "#0072B2",
+                                    "#D55E00",
+                                    "#E69F00"
+                                ]
+                            },
+                            "mark": "area",
+                            "opacity": {
+                                "value": 0.12
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Government"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left",
+                                "title": "Unemployed (thousands)"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Government",
+                                    "Manufacturing",
+                                    "Construction"
+                                ],
+                                "range": [
+                                    "#0072B2",
+                                    "#D55E00",
+                                    "#E69F00"
+                                ],
+                                "legend": true,
+                                "title": "Industry"
+                            },
+                            "mark": "line",
+                            "size": {
+                                "value": 1.5
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Manufacturing"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Government",
+                                    "Manufacturing",
+                                    "Construction"
+                                ],
+                                "range": [
+                                    "#0072B2",
+                                    "#D55E00",
+                                    "#E69F00"
+                                ]
+                            },
+                            "mark": "area",
+                            "opacity": {
+                                "value": 0.12
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Manufacturing"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left",
+                                "title": "Unemployed (thousands)"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Government",
+                                    "Manufacturing",
+                                    "Construction"
+                                ],
+                                "range": [
+                                    "#0072B2",
+                                    "#D55E00",
+                                    "#E69F00"
+                                ],
+                                "legend": true,
+                                "title": "Industry"
+                            },
+                            "mark": "line",
+                            "size": {
+                                "value": 1.5
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Construction"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Government",
+                                    "Manufacturing",
+                                    "Construction"
+                                ],
+                                "range": [
+                                    "#0072B2",
+                                    "#D55E00",
+                                    "#E69F00"
+                                ]
+                            },
+                            "mark": "area",
+                            "opacity": {
+                                "value": 0.12
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Construction"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left",
+                                "title": "Unemployed (thousands)"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Government",
+                                    "Manufacturing",
+                                    "Construction"
+                                ],
+                                "range": [
+                                    "#0072B2",
+                                    "#D55E00",
+                                    "#E69F00"
+                                ],
+                                "legend": true,
+                                "title": "Industry"
+                            },
+                            "mark": "line",
+                            "size": {
+                                "value": 1.5
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "Service and knowledge sectors",
+                    "alignment": "overlay",
+                    "width": 500,
+                    "height": 170,
+                    "tracks": [
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Information"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Information",
+                                    "Finance"
+                                ],
+                                "range": [
+                                    "#CC79A7",
+                                    "#56B4E9"
+                                ]
+                            },
+                            "mark": "area",
+                            "opacity": {
+                                "value": 0.12
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Information"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left",
+                                "title": "Unemployed (thousands)"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Information",
+                                    "Finance"
+                                ],
+                                "range": [
+                                    "#CC79A7",
+                                    "#56B4E9"
+                                ],
+                                "legend": true,
+                                "title": "Industry"
+                            },
+                            "mark": "line",
+                            "size": {
+                                "value": 1.5
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Finance"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Information",
+                                    "Finance"
+                                ],
+                                "range": [
+                                    "#CC79A7",
+                                    "#56B4E9"
+                                ]
+                            },
+                            "mark": "area",
+                            "opacity": {
+                                "value": 0.12
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "series",
+                                    "oneOf": [
+                                        "Finance"
+                                    ]
+                                }
+                            ],
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                },
+                                "linkingId": "detail-link"
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "left",
+                                "title": "Unemployed (thousands)"
+                            },
+                            "color": {
+                                "field": "series",
+                                "type": "nominal",
+                                "domain": [
+                                    "Information",
+                                    "Finance"
+                                ],
+                                "range": [
+                                    "#CC79A7",
+                                    "#56B4E9"
+                                ],
+                                "legend": true,
+                                "title": "Industry"
+                            },
+                            "mark": "line",
+                            "size": {
+                                "value": 1.5
+                            },
+                            "width": 500,
+                            "height": 170,
+                            "style": {
+                                "outline": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "All industries (drag to select a period)",
+                    "alignment": "overlay",
+                    "width": 500,
+                    "height": 60,
+                    "tracks": [
+                        {
+                            "data": {
+                                "type": "json-time",
+                                "url": "https://raw.githubusercontent.com/vega/vega/main/docs/data/unemployment-across-industries.json",
+                                "dateFields": [
+                                    "date"
+                                ],
+                                "sampleLength": 2000
+                            },
+                            "x": {
+                                "field": "date",
+                                "type": "temporal",
+                                "axis": "bottom",
+                                "domain": {
+                                    "interval": [
+                                        "2000-01",
+                                        "2010-02"
+                                    ]
+                                }
+                            },
+                            "y": {
+                                "field": "count",
+                                "type": "quantitative",
+                                "axis": "none"
+                            },
+                            "color": {
+                                "value": "#0072B2"
+                            },
+                            "mark": "bar",
+                            "width": 500,
+                            "height": 60,
+                            "style": {
+                                "outline": "none"
+                            }
+                        },
+                        {
+                            "mark": "brush",
+                            "x": {
+                                "linkingId": "detail-link"
+                            },
+                            "color": {
+                                "value": "#56B4E9"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

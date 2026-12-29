@@ -1,0 +1,597 @@
+{
+    "arrangement": "vertical",
+    "spacing": 12,
+    "views": [
+        {
+            "arrangement": "horizontal",
+            "spacing": 6,
+            "views": [
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2010/11",
+                                        "2011/12",
+                                        "2012/13",
+                                        "2013/14",
+                                        "2014/15"
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2010/11"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "the season's peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2010/11"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "Season"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2010/11",
+                                        "2011/12",
+                                        "2012/13",
+                                        "2013/14",
+                                        "2014/15"
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2011/12"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "the season's peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2011/12"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "Season"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2010/11",
+                                        "2011/12",
+                                        "2012/13",
+                                        "2013/14",
+                                        "2014/15"
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2012/13"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "the season's peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2012/13"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "Season"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "arrangement": "horizontal",
+            "spacing": 6,
+            "views": [
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2010/11",
+                                        "2011/12",
+                                        "2012/13",
+                                        "2013/14",
+                                        "2014/15"
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2013/14"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "the season's peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2013/14"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "Season"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2010/11",
+                                        "2011/12",
+                                        "2012/13",
+                                        "2013/14",
+                                        "2014/15"
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2014/15"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "the season's peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2014/15"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "Season"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.95,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "2010/11",
+                                        "2011/12",
+                                        "2012/13",
+                                        "2013/14",
+                                        "2014/15"
+                                    ]
+                                },
+                                {
+                                    "type": "filter",
+                                    "field": "season",
+                                    "oneOf": [
+                                        "-"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "title": "Radius: 0 to 14,000 cases",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "argmax": "INF_A"
+                                    },
+                                    "groupby": {
+                                        "period": {
+                                            "unit": "year",
+                                            "weekBased": true,
+                                            "start": 40,
+                                            "newField": "season"
+                                        }
+                                    },
+                                    "unit": "week",
+                                    "label": "the season's peak"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "-16 weeks",
+                                        "16 weeks"
+                                    ]
+                                },
+                                "axis": "none"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none"
+                            },
+                            "color": {
+                                "field": "season",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010/11",
+                                    "2011/12",
+                                    "2012/13",
+                                    "2013/14",
+                                    "2014/15"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": true,
+                                "title": "Season"
+                            },
+                            "style": {
+                                "outline": "none"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

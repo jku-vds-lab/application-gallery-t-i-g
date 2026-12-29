@@ -1,0 +1,96 @@
+<dialog aria-labelledby="example-title">
+  <div class="top">
+    <h2 id="example-title"></h2>
+    <button class="close" aria-label="Close" autofocus>×</button>
+  </div>
+  <div class="workspace">
+    <section class="source">
+      <div class="toolbar">
+        <strong>JSON Specification</strong>
+        <button id="reset">Reset</button>
+        <button id="run" title="Run (⌘/Ctrl + Enter)">▶ Run</button>
+      </div>
+      <div id="code"></div>
+      <div class="actions">
+        <button id="copy">Copy JSON</button>
+        <button id="download">Download JSON</button>
+        <span id="feedback" role="status"></span>
+      </div>
+    </section>
+    <section class="output">
+      <div class="toolbar">
+        <strong>Visualization</strong>
+        <button id="expand" aria-pressed="false">Hide editor</button>
+      </div>
+      <div id="spans" hidden>
+        <div class="spans" role="group" aria-label="Visible time span">
+          <strong>Visible span</strong>
+          <button data-start="2014-09-01" data-end="2015-02-01">5 months</button>
+          <button data-start="2012-01-01" data-end="2017-01-01">5 years</button>
+          <button data-start="2010-01-01" data-end="2025-01-01">15 years</button>
+        </div>
+      </div>
+      <div id="stage"></div>
+      <div id="sunspot-credit" hidden>
+        <strong>Mean daily sunspot number</strong> · Calendar weeks, months or years<br/>
+        <a href="https://doi.org/10.24414/qnza-ac80" target="_blank" rel="noopener">SILSO V2.0</a>,
+        Royal Observatory of Belgium, Brussels · 2010–2024 extract ·
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </div>
+</dialog>
+<script>
+  import '../editor';
+</script>
+<style>
+  :global(body:has(dialog[open])) {overflow:hidden}
+  dialog {border:1px solid var(--line);padding:0;border-radius:13px;color:inherit;width:min(96vw,1720px);max-width:96vw;height:92dvh;max-height:95dvh}
+  dialog[open] {display:flex;flex-direction:column}
+  dialog::backdrop {background:#0b1c3080}
+  .top,.toolbar,.actions {display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap}
+  .top,.toolbar {border-bottom:1px solid var(--line)}
+  .top {justify-content:space-between;flex-wrap:nowrap}
+  h2 {font-size:19px}
+  .workspace {display:grid;grid-template-columns:38% 1fr;flex:1;min-height:0}
+  section {min-width:0;min-height:0;margin:0;display:flex;flex-direction:column}
+  .source {border-right:1px solid var(--line)}
+  .toolbar,.actions {font-size:13px;background:#f7f9fc}
+  strong {font-weight:500;margin-right:auto}
+  .actions {border-top:1px solid var(--line)}
+  button {background:white;border:1px solid #ccd6e0;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:500}
+  button:hover {border-color:var(--blue);color:var(--blue)}
+  #run {background:var(--blue);color:white;border-color:transparent}
+  #run:hover {background:#124a77}
+  .close {font-size:25px;padding:0 8px;border-color:transparent;line-height:1.3}
+  #code,#stage {flex:1;min-height:0;overflow:auto}
+  #code :global(.cm-editor) {height:100%;font-size:13px}
+  #code :global(.cm-scroller) {font-family:inherit}
+  .spans {display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;padding:12px 16px}
+  .spans strong {margin-right:5px}
+  .spans [aria-pressed=true] {background:var(--blue);color:white;border-color:transparent}
+  #sunspot-credit {padding:8px 14px 12px;color:var(--muted);font-size:12px}
+  #sunspot-credit a {color:var(--blue);text-decoration:underline}
+  @media(max-width:890px) {
+    .spans {padding:5px 8px;gap:4px;font-size:11px}
+    .spans button {font-size:11px;padding:4px 6px}
+    #sunspot-credit {font-size:10px;padding:5px 8px}
+  }
+  #stage {position:relative;overflow:hidden}
+  #stage :global(img) {width:100%;height:100%;object-fit:contain;padding:12px}
+  #stage :global(iframe) {position:absolute;top:50%;left:50%;visibility:hidden;border:0}
+  #status {font-size:13px;color:var(--muted);padding:10px 16px;overflow:auto;max-height:28%}
+  #status:empty {display:none}
+  #status.error {color:#b02a25;background:#fff2ef}
+  .wide .source {display:none}
+  .wide {grid-template-columns:1fr;grid-template-rows:1fr}
+  @media(max-width:890px) {
+    .workspace:not(.wide) {grid-template-columns:1fr;grid-template-rows:50% 50%}
+    .source {border:none}
+    .actions,.toolbar,.top {padding:6px 9px;gap:5px}
+    .actions,.toolbar {font-size:12px}
+    button {padding:4px 8px}
+    h2 {font-size:16px}
+  }
+</style>

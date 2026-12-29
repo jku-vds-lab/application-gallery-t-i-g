@@ -1,0 +1,376 @@
+{
+  "title": "Time coordinates in linear and circular layouts",
+  "subtitle": "Weekly influenza A detections in the United States, 2011/12–2013/14. Source: WHO FluNet",
+  "description": "Weekly influenza A detections in the United States, 2011/12 to 2013/14. WHO FluNet. Each season starts in ISO week 40.",
+  "arrangement": "vertical",
+  "spacing": 18,
+  "views": [
+    {
+      "arrangement": "horizontal",
+      "spacing": 25,
+      "views": [
+        {
+          "layout": "linear",
+          "tracks": [
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                "dateFields": [
+                  "ISO_YEAR",
+                  "ISO_WEEK"
+                ],
+                "includesCalendarWeek": true
+              },
+              "x": {
+                "field": "ISO_YEAR",
+                "type": "temporal",
+                "domain": {
+                  "interval": [
+                    "2011-10-03",
+                    "2014-09-22"
+                  ]
+                },
+                "axis": "bottom"
+              },
+              "y": {
+                "field": "INF_A",
+                "type": "quantitative",
+                "domain": [
+                  0,
+                  6500
+                ],
+                "axis": "left",
+                "grid": true,
+                "title": "Weekly influenza A detections"
+              },
+              "size": {
+                "value": 1.8
+              },
+              "width": 510,
+              "height": 300,
+              "alignment": "overlay",
+              "tracks": [
+                {
+                  "mark": "line",
+                  "dataTransform": [
+                    {
+                      "type": "filter",
+                      "field": "ISO_YEAR",
+                      "inRange": [
+                        1317600000,
+                        1349049600
+                      ]
+                    }
+                  ],
+                  "color": {
+                    "value": "#D55E00"
+                  },
+                  "style": {
+                    "outline": "none",
+                    "legendTitle": "Season",
+                    "legendLabel": "2011/12"
+                  }
+                },
+                {
+                  "mark": "line",
+                  "dataTransform": [
+                    {
+                      "type": "filter",
+                      "field": "ISO_YEAR",
+                      "inRange": [
+                        1349049600,
+                        1380499200
+                      ]
+                    }
+                  ],
+                  "color": {
+                    "value": "#009E73"
+                  },
+                  "style": {
+                    "outline": "none",
+                    "legendTitle": "Season",
+                    "legendLabel": "2012/13"
+                  }
+                },
+                {
+                  "mark": "line",
+                  "dataTransform": [
+                    {
+                      "type": "filter",
+                      "field": "ISO_YEAR",
+                      "inRange": [
+                        1380499200,
+                        1411344000
+                      ]
+                    }
+                  ],
+                  "color": {
+                    "value": "#CC79A7"
+                  },
+                  "style": {
+                    "outline": "none",
+                    "legendTitle": "Season",
+                    "legendLabel": "2013/14"
+                  }
+                }
+              ],
+              "title": "Absolute time"
+            }
+          ]
+        },
+        {
+          "layout": "circular",
+          "centerRadius": 0.47,
+          "tracks": [
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                "dateFields": [
+                  "ISO_YEAR",
+                  "ISO_WEEK"
+                ],
+                "includesCalendarWeek": true
+              },
+              "x": {
+                "field": "ISO_YEAR",
+                "type": "temporal",
+                "domain": {
+                  "interval": [
+                    "2011-10-03",
+                    "2014-09-22"
+                  ]
+                },
+                "axis": "top"
+              },
+              "y": {
+                "field": "INF_A",
+                "type": "quantitative",
+                "domain": [
+                  0,
+                  6500
+                ],
+                "axis": "left",
+                "grid": true,
+                "title": "Circular layout"
+              },
+              "size": {
+                "value": 1.8
+              },
+              "width": 345,
+              "height": 345,
+              "alignment": "overlay",
+              "tracks": [
+                {
+                  "mark": "line",
+                  "dataTransform": [
+                    {
+                      "type": "filter",
+                      "field": "ISO_YEAR",
+                      "inRange": [
+                        1317600000,
+                        1349049600
+                      ]
+                    }
+                  ],
+                  "color": {
+                    "value": "#D55E00"
+                  },
+                  "style": {
+                    "outline": "none"
+                  }
+                },
+                {
+                  "mark": "line",
+                  "dataTransform": [
+                    {
+                      "type": "filter",
+                      "field": "ISO_YEAR",
+                      "inRange": [
+                        1349049600,
+                        1380499200
+                      ]
+                    }
+                  ],
+                  "color": {
+                    "value": "#009E73"
+                  },
+                  "style": {
+                    "outline": "none"
+                  }
+                },
+                {
+                  "mark": "line",
+                  "dataTransform": [
+                    {
+                      "type": "filter",
+                      "field": "ISO_YEAR",
+                      "inRange": [
+                        1380499200,
+                        1411344000
+                      ]
+                    }
+                  ],
+                  "color": {
+                    "value": "#CC79A7"
+                  },
+                  "style": {
+                    "outline": "none"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arrangement": "horizontal",
+      "spacing": 25,
+      "views": [
+        {
+          "layout": "linear",
+          "tracks": [
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                "dateFields": [
+                  "ISO_YEAR",
+                  "ISO_WEEK"
+                ],
+                "includesCalendarWeek": true
+              },
+              "x": {
+                "field": "ISO_YEAR",
+                "type": "temporal",
+                "period": {
+                  "unit": "year",
+                  "weekBased": true,
+                  "start": 40,
+                  "newField": "season"
+                },
+                "axis": "bottom"
+              },
+              "y": {
+                "field": "INF_A",
+                "type": "quantitative",
+                "domain": [
+                  0,
+                  6500
+                ],
+                "axis": "left",
+                "grid": true,
+                "title": "Weekly influenza A detections"
+              },
+              "size": {
+                "value": 1.8
+              },
+              "width": 510,
+              "height": 300,
+              "mark": "line",
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "ISO_YEAR",
+                  "inRange": [
+                    1317600000,
+                    1411344000
+                  ]
+                }
+              ],
+              "color": {
+                "field": "season",
+                "type": "nominal",
+                "domain": [
+                  "2011/12",
+                  "2012/13",
+                  "2013/14"
+                ],
+                "range": [
+                  "#D55E00",
+                  "#009E73",
+                  "#CC79A7"
+                ],
+                "legend": true,
+                "title": "Season"
+              },
+              "title": "Periodic time"
+            }
+          ]
+        },
+        {
+          "layout": "circular",
+          "centerRadius": 0.47,
+          "tracks": [
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                "dateFields": [
+                  "ISO_YEAR",
+                  "ISO_WEEK"
+                ],
+                "includesCalendarWeek": true
+              },
+              "x": {
+                "field": "ISO_YEAR",
+                "type": "temporal",
+                "period": {
+                  "unit": "year",
+                  "weekBased": true,
+                  "start": 40,
+                  "newField": "season"
+                },
+                "axis": "top"
+              },
+              "y": {
+                "field": "INF_A",
+                "type": "quantitative",
+                "domain": [
+                  0,
+                  6500
+                ],
+                "axis": "left",
+                "grid": true,
+                "title": "Circular layout"
+              },
+              "size": {
+                "value": 1.8
+              },
+              "width": 345,
+              "height": 345,
+              "mark": "line",
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "ISO_YEAR",
+                  "inRange": [
+                    1317600000,
+                    1411344000
+                  ]
+                }
+              ],
+              "color": {
+                "field": "season",
+                "type": "nominal",
+                "domain": [
+                  "2011/12",
+                  "2012/13",
+                  "2013/14"
+                ],
+                "range": [
+                  "#D55E00",
+                  "#009E73",
+                  "#CC79A7"
+                ],
+                "legend": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

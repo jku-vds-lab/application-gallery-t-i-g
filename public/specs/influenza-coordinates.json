@@ -1,0 +1,276 @@
+{
+  "title": "Influenza A in three temporal coordinate systems",
+  "subtitle": "United States, ISO week 40 to week 39. Source: WHO FluNet",
+  "description": "Weekly influenza A detections in the United States, 2011/12 to 2013/14. WHO FluNet. Each season starts in ISO week 40.",
+  "arrangement": "vertical",
+  "spacing": 16,
+  "views": [
+    {
+      "layout": "linear",
+      "tracks": [
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+            "dateFields": [
+              "ISO_YEAR",
+              "ISO_WEEK"
+            ],
+            "includesCalendarWeek": true
+          },
+          "x": {
+            "field": "ISO_YEAR",
+            "type": "temporal",
+            "domain": {
+              "interval": [
+                "2011-10-03",
+                "2014-09-22"
+              ]
+            },
+            "axis": "bottom"
+          },
+          "y": {
+            "field": "INF_A",
+            "type": "quantitative",
+            "domain": [
+              0,
+              6500
+            ],
+            "axis": "left",
+            "grid": true,
+            "title": "Weekly influenza A detections"
+          },
+          "size": {
+            "value": 1.8
+          },
+          "width": 510,
+          "height": 176,
+          "alignment": "overlay",
+          "tracks": [
+            {
+              "mark": "line",
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "ISO_YEAR",
+                  "inRange": [
+                    1317600000,
+                    1349049600
+                  ]
+                }
+              ],
+              "color": {
+                "value": "#D55E00"
+              },
+              "style": {
+                "outline": "none",
+                "legendTitle": "Season",
+                "legendLabel": "2011/12"
+              }
+            },
+            {
+              "mark": "line",
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "ISO_YEAR",
+                  "inRange": [
+                    1349049600,
+                    1380499200
+                  ]
+                }
+              ],
+              "color": {
+                "value": "#009E73"
+              },
+              "style": {
+                "outline": "none",
+                "legendTitle": "Season",
+                "legendLabel": "2012/13"
+              }
+            },
+            {
+              "mark": "line",
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "ISO_YEAR",
+                  "inRange": [
+                    1380499200,
+                    1411344000
+                  ]
+                }
+              ],
+              "color": {
+                "value": "#CC79A7"
+              },
+              "style": {
+                "outline": "none",
+                "legendTitle": "Season",
+                "legendLabel": "2013/14"
+              }
+            }
+          ],
+          "title": "Calendar dates"
+        }
+      ]
+    },
+    {
+      "layout": "linear",
+      "tracks": [
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+            "dateFields": [
+              "ISO_YEAR",
+              "ISO_WEEK"
+            ],
+            "includesCalendarWeek": true
+          },
+          "x": {
+            "field": "ISO_YEAR",
+            "type": "temporal",
+            "period": {
+              "unit": "year",
+              "weekBased": true,
+              "start": 40,
+              "newField": "season"
+            },
+            "axis": "bottom"
+          },
+          "y": {
+            "field": "INF_A",
+            "type": "quantitative",
+            "domain": [
+              0,
+              6500
+            ],
+            "axis": "left",
+            "grid": true,
+            "title": "Weekly influenza A detections"
+          },
+          "size": {
+            "value": 1.8
+          },
+          "width": 510,
+          "height": 176,
+          "mark": "line",
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "ISO_YEAR",
+              "inRange": [
+                1317600000,
+                1411344000
+              ]
+            }
+          ],
+          "color": {
+            "field": "season",
+            "type": "nominal",
+            "domain": [
+              "2011/12",
+              "2012/13",
+              "2013/14"
+            ],
+            "range": [
+              "#D55E00",
+              "#009E73",
+              "#CC79A7"
+            ],
+            "legend": true,
+            "title": "Season"
+          },
+          "title": "Weeks within each season"
+        }
+      ]
+    },
+    {
+      "layout": "linear",
+      "tracks": [
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+            "dateFields": [
+              "ISO_YEAR",
+              "ISO_WEEK"
+            ],
+            "includesCalendarWeek": true
+          },
+          "x": {
+            "field": "ISO_YEAR",
+            "type": "temporal",
+            "relative": {
+              "anchor": {
+                "argmax": "INF_A"
+              },
+              "groupby": {
+                "period": {
+                  "unit": "year",
+                  "weekBased": true,
+                  "start": 40,
+                  "newField": "season"
+                }
+              },
+              "unit": "week",
+              "label": "peak"
+            },
+            "domain": {
+              "interval": [
+                "-24 weeks",
+                "40 weeks"
+              ]
+            },
+            "axis": "bottom"
+          },
+          "y": {
+            "field": "INF_A",
+            "type": "quantitative",
+            "domain": [
+              0,
+              6500
+            ],
+            "axis": "left",
+            "grid": true,
+            "title": "Weekly influenza A detections"
+          },
+          "size": {
+            "value": 1.8
+          },
+          "width": 510,
+          "height": 176,
+          "mark": "line",
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "ISO_YEAR",
+              "inRange": [
+                1317600000,
+                1411344000
+              ]
+            }
+          ],
+          "color": {
+            "field": "season",
+            "type": "nominal",
+            "domain": [
+              "2011/12",
+              "2012/13",
+              "2013/14"
+            ],
+            "range": [
+              "#D55E00",
+              "#009E73",
+              "#CC79A7"
+            ],
+            "legend": true,
+            "title": "Season"
+          },
+          "title": "Weeks from each seasonal peak"
+        }
+      ]
+    }
+  ]
+}

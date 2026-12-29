@@ -1,0 +1,102 @@
+{
+    "layout": "circular",
+    "centerRadius": 0.45,
+    "tracks": [
+        {
+            "title": "One ring per season; angle: weeks from the peak",
+            "data": {
+                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                "type": "csv-time",
+                "dateFields": [
+                    "ISO_YEAR",
+                    "ISO_WEEK"
+                ],
+                "includesCalendarWeek": true
+            },
+            "dataTransform": [
+                {
+                    "type": "filter",
+                    "field": "season",
+                    "oneOf": [
+                        "2010/11",
+                        "2011/12",
+                        "2012/13",
+                        "2013/14",
+                        "2014/15"
+                    ]
+                }
+            ],
+            "mark": "area",
+            "x": {
+                "field": "ISO_YEAR",
+                "type": "temporal",
+                "relative": {
+                    "anchor": {
+                        "argmax": "INF_A"
+                    },
+                    "groupby": {
+                        "period": {
+                            "unit": "year",
+                            "weekBased": true,
+                            "start": 40,
+                            "newField": "season"
+                        }
+                    },
+                    "unit": "week",
+                    "label": "the season's peak"
+                },
+                "domain": {
+                    "interval": [
+                        "-16 weeks",
+                        "16 weeks"
+                    ]
+                },
+                "axis": "top"
+            },
+            "y": {
+                "field": "INF_A",
+                "type": "quantitative",
+                "domain": [
+                    0,
+                    14000
+                ],
+                "axis": "none",
+                "title": "Influenza A, 0 to 14,000 cases per ring"
+            },
+            "row": {
+                "field": "season",
+                "type": "nominal",
+                "domain": [
+                    "",
+                    "2010/11",
+                    "2011/12",
+                    "2012/13",
+                    "2013/14",
+                    "2014/15"
+                ]
+            },
+            "color": {
+                "field": "season",
+                "type": "nominal",
+                "domain": [
+                    "2010/11",
+                    "2011/12",
+                    "2012/13",
+                    "2013/14",
+                    "2014/15"
+                ],
+                "range": [
+                    "#E69F00",
+                    "#56B4E9",
+                    "#009E73",
+                    "#0072B2",
+                    "#D55E00"
+                ],
+                "legend": true,
+                "title": "Season"
+            },
+            "width": 600,
+            "height": 600
+        }
+    ]
+}

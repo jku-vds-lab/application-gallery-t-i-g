@@ -1,0 +1,165 @@
+{
+    "arrangement": "horizontal",
+    "spacing": 0,
+    "views": [
+        {
+            "tracks": [
+                {
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vega/vega-datasets/v3.3.1/data/co2-concentration.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "Date"
+                        ]
+                    },
+                    "mark": "rect",
+                    "title": "Decade",
+                    "x": {
+                        "field": "Date",
+                        "type": "temporal",
+                        "period": {
+                            "unit": "decade",
+                            "newField": "decade"
+                        },
+                        "timeUnit": "year",
+                        "axis": "none"
+                    },
+                    "row": {
+                        "field": "decade",
+                        "type": "nominal",
+                        "domain": [
+                            "",
+                            "1950s",
+                            "1960s",
+                            "1970s",
+                            "1980s",
+                            "1990s",
+                            "2000s",
+                            "2010s",
+                            "2020s"
+                        ],
+                        "legend": true
+                    },
+                    "color": {
+                        "value": "white"
+                    },
+                    "style": {
+                        "outline": "none"
+                    },
+                    "width": 80,
+                    "height": 555
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vega/vega-datasets/v3.3.1/data/co2-concentration.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "Date"
+                        ]
+                    },
+                    "mark": "rect",
+                    "title": "Yearly mean CO2 (ppm); x: year of the decade",
+                    "x": {
+                        "field": "Date",
+                        "type": "temporal",
+                        "period": {
+                            "unit": "decade",
+                            "newField": "decade"
+                        },
+                        "timeUnit": "year",
+                        "axis": "bottom"
+                    },
+                    "row": {
+                        "field": "decade",
+                        "type": "nominal",
+                        "domain": [
+                            "",
+                            "1950s",
+                            "1960s",
+                            "1970s",
+                            "1980s",
+                            "1990s",
+                            "2000s",
+                            "2010s",
+                            "2020s"
+                        ]
+                    },
+                    "color": {
+                        "field": "CO2",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            310,
+                            420
+                        ],
+                        "range": "viridis",
+                        "title": "ppm"
+                    },
+                    "stroke": {
+                        "value": "white"
+                    },
+                    "strokeWidth": {
+                        "value": 1
+                    },
+                    "width": 370,
+                    "height": 555
+                }
+            ]
+        },
+        {
+            "tracks": [
+                {
+                    "data": {
+                        "url": "https://raw.githubusercontent.com/vega/vega-datasets/v3.3.1/data/co2-concentration.csv",
+                        "type": "csv-time",
+                        "dateFields": [
+                            "Date"
+                        ]
+                    },
+                    "dataTransform": [
+                        {
+                            "type": "filter",
+                            "field": "CO2",
+                            "inRange": [
+                                -2,
+                                -1
+                            ]
+                        }
+                    ],
+                    "mark": "rect",
+                    "x": {
+                        "field": "Date",
+                        "type": "temporal",
+                        "period": {
+                            "unit": "decade",
+                            "newField": "decade"
+                        },
+                        "timeUnit": "year",
+                        "axis": "none"
+                    },
+                    "color": {
+                        "field": "CO2",
+                        "type": "quantitative",
+                        "aggregate": "mean",
+                        "domain": [
+                            310,
+                            420
+                        ],
+                        "range": "viridis",
+                        "title": "ppm",
+                        "legend": true
+                    },
+                    "style": {
+                        "outline": "none"
+                    },
+                    "width": 150,
+                    "height": 160
+                }
+            ]
+        }
+    ]
+}

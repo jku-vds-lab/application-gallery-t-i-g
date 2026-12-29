@@ -1,0 +1,24 @@
+{
+  "name": "application-gallery-t-i-g",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource/poppins": "^6.0.0",
+    "@lezer/highlight": "^1.2.5",
+    "astro": "^7.5.4",
+    "time-i-gram": "^0.1.0"
+  }
+}

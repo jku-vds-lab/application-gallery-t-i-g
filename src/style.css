@@ -1,0 +1,280 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font: 400 16px/1.5 Poppins, sans-serif;
+  color: #18263a;
+  background: white;
+  --muted: #536175;
+  --line: #dae1e9;
+  --blue: #0869a6;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+a:hover {
+  color: var(--blue);
+}
+:focus-visible {
+  outline: 3px solid #289fe3;
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(92%, 1400px);
+  margin-inline: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+nav,
+.brand,
+.github,
+.timeline-heading,
+.key,
+.key span {
+  display: flex;
+  align-items: center;
+}
+nav {
+  height: 70px;
+  justify-content: space-between;
+}
+.brand {
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  font-size: 23px;
+  gap: 10px;
+}
+.github {
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+h1 {
+  text-align: center;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin: 36px 0 25px;
+}
+h2 {
+  font-size: clamp(20px, 1.55vw, 24px);
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+section + section {
+  margin-top: 36px;
+}
+.examples,
+.timelines {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px clamp(14px, 1.5vw, 25px);
+  margin-top: 16px;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.31;
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid #d5dee7;
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+[data-example]:hover .preview,
+[data-example]:focus-visible .preview {
+  border-color: #549ac9;
+  box-shadow: 0 3px 11px #19477514;
+}
+.caption {
+  display: block;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(13px, 1.04vw, 16px);
+  font-weight: 500;
+  line-height: 1.42;
+  margin-top: 10px;
+}
+.timeline-heading {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.key {
+  font-size: 13px;
+  gap: 20px;
+}
+.key span {
+  gap: 7px;
+  color: var(--muted);
+}
+.key span:before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 1.6px solid var(--ink);
+  border-radius: 1px;
+  background: linear-gradient(var(--ink), var(--ink)) center/70% 1.5px no-repeat;
+}
+.representation {
+  --ink: #139ee0;
+}
+.scale {
+  --ink: #f05226;
+}
+.layout {
+  --ink: #86b519;
+}
+.symbols span {
+  color: var(--ink);
+}
+.citation {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 5px 0 21px;
+}
+.citation a,
+footer a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.timelines {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 2.5%;
+}
+.timelines a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 48% 1fr;
+  gap: 6%;
+}
+.timelines .preview {
+  aspect-ratio: 1;
+  padding: 1px;
+  border-radius: 5px;
+}
+.details {
+  font-size: clamp(12px, 0.94vw, 14px);
+  line-height: 1.48;
+}
+.details strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+  font-size: clamp(14px, 1.04vw, 16px);
+  margin-bottom: 5px;
+}
+.subtitle {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.examples .subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  text-align: center;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 55px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 26px;
+}
+@media (max-width: 1100px) {
+  .timelines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 4%;
+  }
+  .examples {
+    column-gap: 13px;
+  }
+}
+@media (max-width: 940px) {
+  .examples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .caption {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .timelines {
+    grid-template-columns: 1fr;
+  }
+  .timeline-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .key {
+    font-size: 12px;
+    gap: 14px;
+  }
+  .timelines a {
+    grid-template-columns: min(46%, 215px) 1fr;
+    gap: 5%;
+  }
+  .details {
+    font-size: 13px;
+  }
+  .details strong {
+    font-size: 15px;
+  }
+  .citation {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+}
+@media (max-width: 560px) {
+  nav {
+    height: 59px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 7px;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .github,
+  .caption {
+    font-size: 13px;
+  }
+  h1 {
+    margin: 26px 0;
+  }
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .preview {
+    padding: 4px;
+  }
+  .key {
+    gap: 11px;
+  }
+}

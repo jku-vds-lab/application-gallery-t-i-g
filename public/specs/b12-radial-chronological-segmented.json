@@ -1,0 +1,435 @@
+{
+    "arrangement": "vertical",
+    "spacing": 12,
+    "views": [
+        {
+            "arrangement": "horizontal",
+            "spacing": 6,
+            "views": [
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "year",
+                                    "oneOf": [
+                                        "2010"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2010"
+                            },
+                            "color": {
+                                "field": "year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010",
+                                    "2011",
+                                    "2012",
+                                    "2013",
+                                    "2014"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "ISO year"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "year",
+                                    "oneOf": [
+                                        "2011"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2011"
+                            },
+                            "color": {
+                                "field": "year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010",
+                                    "2011",
+                                    "2012",
+                                    "2013",
+                                    "2014"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "ISO year"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "year",
+                                    "oneOf": [
+                                        "2012"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2012"
+                            },
+                            "color": {
+                                "field": "year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010",
+                                    "2011",
+                                    "2012",
+                                    "2013",
+                                    "2014"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "ISO year"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "arrangement": "horizontal",
+            "spacing": 6,
+            "views": [
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "year",
+                                    "oneOf": [
+                                        "2013"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2013"
+                            },
+                            "color": {
+                                "field": "year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010",
+                                    "2011",
+                                    "2012",
+                                    "2013",
+                                    "2014"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "ISO year"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.45,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "year",
+                                    "oneOf": [
+                                        "2014"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "top"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none",
+                                "title": "2014"
+                            },
+                            "color": {
+                                "field": "year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010",
+                                    "2011",
+                                    "2012",
+                                    "2013",
+                                    "2014"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": false,
+                                "title": "ISO year"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                },
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.95,
+                    "tracks": [
+                        {
+                            "data": {
+                                "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/44333d134c2aa1faf1503f2af29a8ae4d5f738e4/5_who-flu/who_flu_usa.csv",
+                                "type": "csv-time",
+                                "dateFields": [
+                                    "ISO_YEAR",
+                                    "ISO_WEEK"
+                                ],
+                                "includesCalendarWeek": true
+                            },
+                            "dataTransform": [
+                                {
+                                    "type": "filter",
+                                    "field": "year",
+                                    "oneOf": [
+                                        "-"
+                                    ]
+                                }
+                            ],
+                            "mark": "area",
+                            "title": "Radius: 0 to 14,000 cases",
+                            "x": {
+                                "field": "ISO_YEAR",
+                                "type": "temporal",
+                                "period": {
+                                    "unit": "year",
+                                    "weekBased": true,
+                                    "newField": "year"
+                                },
+                                "axis": "none"
+                            },
+                            "y": {
+                                "field": "INF_A",
+                                "type": "quantitative",
+                                "domain": [
+                                    0,
+                                    14000
+                                ],
+                                "axis": "none"
+                            },
+                            "color": {
+                                "field": "year",
+                                "type": "nominal",
+                                "domain": [
+                                    "2010",
+                                    "2011",
+                                    "2012",
+                                    "2013",
+                                    "2014"
+                                ],
+                                "range": [
+                                    "#E69F00",
+                                    "#56B4E9",
+                                    "#009E73",
+                                    "#0072B2",
+                                    "#D55E00"
+                                ],
+                                "legend": true,
+                                "title": "ISO year"
+                            },
+                            "style": {
+                                "outline": "none"
+                            },
+                            "width": 196,
+                            "height": 196
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

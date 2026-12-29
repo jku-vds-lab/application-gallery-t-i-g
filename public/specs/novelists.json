@@ -1,0 +1,543 @@
+{
+    "title": "When did each novelist publish their masterpieces, and at what age?",
+    "subtitle": "Lives (bars) and works with articles in 30+ Wikipedias (dots, larger: in more). Source: Wikidata (CC0), queried 15 October 2026",
+    "arrangement": "vertical",
+    "spacing": 40,
+    "views": [
+        {
+            "xDomain": {
+                "interval": [
+                    "1770",
+                    "2025"
+                ]
+            },
+            "tracks": [
+                {
+                    "title": "Lives and first editions, by year",
+                    "alignment": "overlay",
+                    "x": {
+                        "field": "birth",
+                        "type": "temporal",
+                        "axis": "bottom"
+                    },
+                    "row": {
+                        "field": "writerLabel",
+                        "type": "nominal",
+                        "domain": [
+                            "",
+                            "Jane Austen",
+                            "Mary Shelley",
+                            "Honoré de Balzac",
+                            "Charles Dickens",
+                            "Charlotte Brontë",
+                            "Emily Brontë",
+                            "Herman Melville",
+                            "George Eliot",
+                            "Fyodor Dostoyevsky",
+                            "Gustave Flaubert",
+                            "Jules Verne",
+                            "Leo Tolstoy",
+                            "Mark Twain",
+                            "Thomas Hardy",
+                            "Marcel Proust",
+                            "Thomas Mann",
+                            "Virginia Woolf",
+                            "James Joyce",
+                            "Franz Kafka",
+                            "F. Scott Fitzgerald",
+                            "William Faulkner",
+                            "Ernest Hemingway",
+                            "Gabriel García Márquez",
+                            "Toni Morrison"
+                        ]
+                    },
+                    "tracks": [
+                        {
+                            "data": {
+                                "type": "csv-time",
+                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/65e773b/novelists/writers.csv",
+                                "interval": [
+                                    "birth",
+                                    "death"
+                                ]
+                            },
+                            "mark": "rect",
+                            "xe": {
+                                "field": "death",
+                                "type": "temporal"
+                            },
+                            "row": {
+                                "field": "writerLabel",
+                                "type": "nominal",
+                                "domain": [
+                                    "",
+                                    "Jane Austen",
+                                    "Mary Shelley",
+                                    "Honoré de Balzac",
+                                    "Charles Dickens",
+                                    "Charlotte Brontë",
+                                    "Emily Brontë",
+                                    "Herman Melville",
+                                    "George Eliot",
+                                    "Fyodor Dostoyevsky",
+                                    "Gustave Flaubert",
+                                    "Jules Verne",
+                                    "Leo Tolstoy",
+                                    "Mark Twain",
+                                    "Thomas Hardy",
+                                    "Marcel Proust",
+                                    "Thomas Mann",
+                                    "Virginia Woolf",
+                                    "James Joyce",
+                                    "Franz Kafka",
+                                    "F. Scott Fitzgerald",
+                                    "William Faulkner",
+                                    "Ernest Hemingway",
+                                    "Gabriel García Márquez",
+                                    "Toni Morrison"
+                                ],
+                                "legend": true
+                            },
+                            "color": {
+                                "value": "#56B4E9"
+                            },
+                            "tooltip": [
+                                {
+                                    "field": "writerLabel",
+                                    "type": "nominal",
+                                    "alt": "Writer"
+                                },
+                                {
+                                    "field": "birth",
+                                    "type": "temporal",
+                                    "alt": "Born"
+                                },
+                                {
+                                    "field": "death",
+                                    "type": "temporal",
+                                    "alt": "Died"
+                                }
+                            ]
+                        },
+                        {
+                            "mark": "point",
+                            "color": {
+                                "value": "#000000"
+                            },
+                            "size": {
+                                "field": "sitelinks",
+                                "type": "quantitative",
+                                "domain": [
+                                    30,
+                                    110
+                                ],
+                                "range": [
+                                    2,
+                                    7
+                                ]
+                            },
+                            "opacity": {
+                                "value": 0.85
+                            },
+                            "tooltip": [
+                                {
+                                    "field": "workLabel",
+                                    "type": "nominal",
+                                    "alt": "Work"
+                                },
+                                {
+                                    "field": "writerLabel",
+                                    "type": "nominal",
+                                    "alt": "Writer"
+                                },
+                                {
+                                    "field": "published",
+                                    "type": "temporal",
+                                    "alt": "First published",
+                                    "format": "%Y"
+                                },
+                                {
+                                    "field": "sitelinks",
+                                    "type": "quantitative",
+                                    "alt": "Wikipedias"
+                                }
+                            ],
+                            "data": {
+                                "type": "csv-time",
+                                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/65e773b/novelists/works.csv",
+                                "dateFields": [
+                                    "published"
+                                ]
+                            },
+                            "x": {
+                                "field": "published",
+                                "type": "temporal",
+                                "axis": "bottom"
+                            }
+                        }
+                    ],
+                    "width": 1300,
+                    "height": 500
+                }
+            ]
+        },
+        {
+            "arrangement": "horizontal",
+            "spacing": 40,
+            "views": [
+                {
+                    "layout": "circular",
+                    "centerRadius": 0.3,
+                    "tracks": [
+                        {
+                            "title": "Ages, one ring per writer (outer: Austen)",
+                            "alignment": "overlay",
+                            "x": {
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "field": "birth"
+                                    },
+                                    "unit": "year",
+                                    "label": "birth"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "0 years",
+                                        "90 years"
+                                    ]
+                                },
+                                "field": "birth",
+                                "axis": "top"
+                            },
+                            "row": {
+                                "field": "writerLabel",
+                                "type": "nominal",
+                                "domain": [
+                                    "",
+                                    "Jane Austen",
+                                    "Mary Shelley",
+                                    "Honoré de Balzac",
+                                    "Charles Dickens",
+                                    "Charlotte Brontë",
+                                    "Emily Brontë",
+                                    "Herman Melville",
+                                    "George Eliot",
+                                    "Fyodor Dostoyevsky",
+                                    "Gustave Flaubert",
+                                    "Jules Verne",
+                                    "Leo Tolstoy",
+                                    "Mark Twain",
+                                    "Thomas Hardy",
+                                    "Marcel Proust",
+                                    "Thomas Mann",
+                                    "Virginia Woolf",
+                                    "James Joyce",
+                                    "Franz Kafka",
+                                    "F. Scott Fitzgerald",
+                                    "William Faulkner",
+                                    "Ernest Hemingway",
+                                    "Gabriel García Márquez",
+                                    "Toni Morrison"
+                                ]
+                            },
+                            "tracks": [
+                                {
+                                    "data": {
+                                        "type": "csv-time",
+                                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/65e773b/novelists/writers.csv",
+                                        "interval": [
+                                            "birth",
+                                            "death"
+                                        ]
+                                    },
+                                    "mark": "rect",
+                                    "xe": {
+                                        "field": "death",
+                                        "type": "temporal"
+                                    },
+                                    "color": {
+                                        "value": "#56B4E9"
+                                    }
+                                },
+                                {
+                                    "mark": "point",
+                                    "color": {
+                                        "value": "#000000"
+                                    },
+                                    "size": {
+                                        "field": "sitelinks",
+                                        "type": "quantitative",
+                                        "domain": [
+                                            30,
+                                            110
+                                        ],
+                                        "range": [
+                                            1,
+                                            4
+                                        ]
+                                    },
+                                    "opacity": {
+                                        "value": 0.85
+                                    },
+                                    "tooltip": [
+                                        {
+                                            "field": "workLabel",
+                                            "type": "nominal",
+                                            "alt": "Work"
+                                        },
+                                        {
+                                            "field": "writerLabel",
+                                            "type": "nominal",
+                                            "alt": "Writer"
+                                        },
+                                        {
+                                            "field": "published",
+                                            "type": "temporal",
+                                            "alt": "First published",
+                                            "format": "%Y"
+                                        },
+                                        {
+                                            "field": "sitelinks",
+                                            "type": "quantitative",
+                                            "alt": "Wikipedias"
+                                        }
+                                    ],
+                                    "data": {
+                                        "type": "csv-time",
+                                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/65e773b/novelists/works.csv",
+                                        "dateFields": [
+                                            "published"
+                                        ]
+                                    },
+                                    "x": {
+                                        "type": "temporal",
+                                        "relative": {
+                                            "anchor": {
+                                                "field": "birth"
+                                            },
+                                            "unit": "year",
+                                            "label": "birth"
+                                        },
+                                        "domain": {
+                                            "interval": [
+                                                "0 years",
+                                                "90 years"
+                                            ]
+                                        },
+                                        "field": "published",
+                                        "axis": "top"
+                                    }
+                                },
+                                {
+                                    "data": {
+                                        "type": "csv-time",
+                                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/65e773b/novelists/writers.csv",
+                                        "interval": [
+                                            "birth",
+                                            "death"
+                                        ]
+                                    },
+                                    "mark": "brush",
+                                    "x": {
+                                        "linkingId": "age"
+                                    },
+                                    "color": {
+                                        "value": "#56B4E9"
+                                    },
+                                    "opacity": {
+                                        "value": 0.15
+                                    }
+                                }
+                            ],
+                            "width": 460,
+                            "height": 200
+                        }
+                    ]
+                },
+                {
+                    "tracks": [
+                        {
+                            "title": "Ages: lives and first editions, aligned to each birth",
+                            "alignment": "overlay",
+                            "x": {
+                                "type": "temporal",
+                                "relative": {
+                                    "anchor": {
+                                        "field": "birth"
+                                    },
+                                    "unit": "year",
+                                    "label": "birth"
+                                },
+                                "domain": {
+                                    "interval": [
+                                        "15 years",
+                                        "60 years"
+                                    ]
+                                },
+                                "linkingId": "age",
+                                "field": "birth",
+                                "axis": "bottom"
+                            },
+                            "row": {
+                                "field": "writerLabel",
+                                "type": "nominal",
+                                "domain": [
+                                    "",
+                                    "Jane Austen",
+                                    "Mary Shelley",
+                                    "Honoré de Balzac",
+                                    "Charles Dickens",
+                                    "Charlotte Brontë",
+                                    "Emily Brontë",
+                                    "Herman Melville",
+                                    "George Eliot",
+                                    "Fyodor Dostoyevsky",
+                                    "Gustave Flaubert",
+                                    "Jules Verne",
+                                    "Leo Tolstoy",
+                                    "Mark Twain",
+                                    "Thomas Hardy",
+                                    "Marcel Proust",
+                                    "Thomas Mann",
+                                    "Virginia Woolf",
+                                    "James Joyce",
+                                    "Franz Kafka",
+                                    "F. Scott Fitzgerald",
+                                    "William Faulkner",
+                                    "Ernest Hemingway",
+                                    "Gabriel García Márquez",
+                                    "Toni Morrison"
+                                ]
+                            },
+                            "tracks": [
+                                {
+                                    "data": {
+                                        "type": "csv-time",
+                                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/65e773b/novelists/writers.csv",
+                                        "interval": [
+                                            "birth",
+                                            "death"
+                                        ]
+                                    },
+                                    "mark": "rect",
+                                    "xe": {
+                                        "field": "death",
+                                        "type": "temporal"
+                                    },
+                                    "row": {
+                                        "field": "writerLabel",
+                                        "type": "nominal",
+                                        "domain": [
+                                            "",
+                                            "Jane Austen",
+                                            "Mary Shelley",
+                                            "Honoré de Balzac",
+                                            "Charles Dickens",
+                                            "Charlotte Brontë",
+                                            "Emily Brontë",
+                                            "Herman Melville",
+                                            "George Eliot",
+                                            "Fyodor Dostoyevsky",
+                                            "Gustave Flaubert",
+                                            "Jules Verne",
+                                            "Leo Tolstoy",
+                                            "Mark Twain",
+                                            "Thomas Hardy",
+                                            "Marcel Proust",
+                                            "Thomas Mann",
+                                            "Virginia Woolf",
+                                            "James Joyce",
+                                            "Franz Kafka",
+                                            "F. Scott Fitzgerald",
+                                            "William Faulkner",
+                                            "Ernest Hemingway",
+                                            "Gabriel García Márquez",
+                                            "Toni Morrison"
+                                        ],
+                                        "legend": true
+                                    },
+                                    "color": {
+                                        "value": "#56B4E9"
+                                    }
+                                },
+                                {
+                                    "mark": "point",
+                                    "color": {
+                                        "value": "#000000"
+                                    },
+                                    "size": {
+                                        "field": "sitelinks",
+                                        "type": "quantitative",
+                                        "domain": [
+                                            30,
+                                            110
+                                        ],
+                                        "range": [
+                                            2,
+                                            7
+                                        ]
+                                    },
+                                    "opacity": {
+                                        "value": 0.85
+                                    },
+                                    "tooltip": [
+                                        {
+                                            "field": "workLabel",
+                                            "type": "nominal",
+                                            "alt": "Work"
+                                        },
+                                        {
+                                            "field": "writerLabel",
+                                            "type": "nominal",
+                                            "alt": "Writer"
+                                        },
+                                        {
+                                            "field": "published",
+                                            "type": "temporal",
+                                            "alt": "First published",
+                                            "format": "%Y"
+                                        },
+                                        {
+                                            "field": "sitelinks",
+                                            "type": "quantitative",
+                                            "alt": "Wikipedias"
+                                        }
+                                    ],
+                                    "data": {
+                                        "type": "csv-time",
+                                        "url": "https://raw.githubusercontent.com/denisseram/time-i-gram-datasets/65e773b/novelists/works.csv",
+                                        "dateFields": [
+                                            "published"
+                                        ]
+                                    },
+                                    "x": {
+                                        "type": "temporal",
+                                        "relative": {
+                                            "anchor": {
+                                                "field": "birth"
+                                            },
+                                            "unit": "year",
+                                            "label": "birth"
+                                        },
+                                        "domain": {
+                                            "interval": [
+                                                "15 years",
+                                                "60 years"
+                                            ]
+                                        },
+                                        "linkingId": "age",
+                                        "field": "published",
+                                        "axis": "bottom"
+                                    }
+                                }
+                            ],
+                            "width": 800,
+                            "height": 500
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
